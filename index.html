@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f5f7">
+  <meta name="description" content="MathLab — единая платформа учебных тренажёров по математике.">
+  <title>MathLab — математические тренажёры</title>
+  <script src="assets/js/mathlab-theme.js"></script>
+<link rel="stylesheet" href="assets/css/mathlab-theme.css">
+<link rel="stylesheet" href="assets/css/mathlab-components.css">
+<link rel="stylesheet" href="assets/css/mathlab-home.css">
+</head>
+<body class="mathlab-page">
+  <div class="ml-container">
+    <header class="ml-topbar">
+      <a class="ml-brand" href="index.html" aria-label="MathLab — главная страница">
+        <span class="ml-brand-mark" aria-hidden="true">M</span>
+        <span>
+          <span class="ml-brand-name">MathLab</span>
+        </span>
+      </a>
+      <span class="ml-top-note">Теория · практика</span>
+      <button id="theme-home" class="theme ml-theme-toggle" data-mathlab-theme-toggle type="button" aria-label="Включить тёмную тему" aria-pressed="false">🌙</button>
+    </header>
+
+    <main>
+      <section class="ml-hero" aria-labelledby="page-title">
+        <h1 id="page-title">Выбери нужный курс</h1>
+      </section>
+
+      <section aria-labelledby="available-heading">
+        <div class="ml-section-heading">
+          <h2 id="available-heading">Тренажёры</h2>
+          <span>2 курса уже доступны</span>
+        </div>
+
+        <div class="ml-grid">
+          <a class="ml-card" href="trainers/algebra/index.html">
+            <span class="ml-card-icon ml-card-icon-math" aria-label="Множество действительных чисел">ℝ</span>
+            <h3>Высшая алгебра</h3>
+            <p>Комплексные числа, матрицы, определители, линейные пространства и другие темы курса.</p>
+            <span class="ml-card-bottom">
+              <span class="ml-status ml-status-ready">Доступен</span>
+              <span class="ml-card-modes">Конспект · Формулировки · Тест</span>
+              <span class="ml-card-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+
+          <a class="ml-card" href="trainers/integration/index.html">
+            <span class="ml-card-icon" aria-hidden="true">∫</span>
+            <h3>Интегрирование</h3>
+            <p>Теория интегралов, методы вычисления, справочные формулы и практические задачи.</p>
+            <span class="ml-card-bottom">
+              <span class="ml-status ml-status-ready">Доступен</span>
+              <span class="ml-card-modes">6 учебных режимов</span>
+              <span class="ml-card-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section style="margin-top:34px" aria-labelledby="planned-heading">
+        <div class="ml-section-heading">
+          <h2 id="planned-heading">В планах</h2>
+          <span>Будущие разделы</span>
+        </div>
+        <div class="ml-grid">
+          <article class="ml-card ml-card-planned">
+            <span class="ml-card-icon" aria-hidden="true">lim</span>
+            <h3>Пределы</h3>
+            <p>Теория пределов последовательностей и функций.</p>
+          </article>
+          <article class="ml-card ml-card-planned">
+            <span class="ml-card-icon" aria-hidden="true">f′</span>
+            <h3>Производные</h3>
+            <p>Дифференцирование, теоремы и применение производной.</p>
+          </article>
+          <article class="ml-card ml-card-planned">
+            <span class="ml-card-icon" aria-hidden="true">Σ</span>
+            <h3>Ряды</h3>
+            <p>Числовые и функциональные ряды.</p>
+          </article>
+          <article class="ml-card ml-card-planned">
+            <span class="ml-card-icon" aria-hidden="true">sin</span>
+            <h3>Тригонометрия</h3>
+            <p>Формулы, тождества и преобразования.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ml-footer">
+      <span>MathLab · версия 1.0.1</span>
+    </footer>
+  </div>
+</body>
+</html>
