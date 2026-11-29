@@ -14,17 +14,14 @@ button,textarea,select{font:inherit}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 
-.hdr h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;text-align:center;font:600 22px/1.2 ui-serif,Georgia,"Times New Roman",serif;pointer-events:none}
+.hdr h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 104px);overflow:hidden;text-overflow:ellipsis;margin:0;white-space:nowrap;text-align:center;font:600 22px/1.2 ui-serif,Georgia,"Times New Roman",serif;pointer-events:none}
+.course-mark{display:flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:var(--surf);color:var(--acc);font:500 27px/1 "Cambria Math","STIX Two Math","Segoe UI Symbol",Georgia,serif}
 
 .theme:active{transform:scale(.95)}
-.authors{position:relative;z-index:1;flex:0 0 auto;border:0;background:none;color:var(--mute);font:500 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0 8px 0 0;cursor:pointer;opacity:.9;text-decoration:underline dotted;text-underline-offset:3px;text-align:left}
-.authors[aria-pressed="true"]{color:var(--acc);opacity:1}
-/* Рабочие экраны остаются в одной области; авторская страница накладывается поверх активного экрана. */
+/* Рабочие экраны остаются в одной области с устойчивой высотой при переключении. */
 .view-stage{position:relative;display:block;min-width:0;width:100%;overflow-anchor:none}
 .view-stage>.view{min-width:0;width:100%}
 .view[hidden]{display:none!important}
-.view-stage.showing-authors>#ref-view,.view-stage.showing-authors>#recall-view,.view-stage.showing-authors>#test-view,.view-stage.showing-authors>#mistakes-view{visibility:hidden;pointer-events:none}
-.view-stage.showing-authors>#authors-view{position:absolute;top:0;left:0;right:0;width:100%;display:block!important;visibility:visible}
 .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:8px 0;width:100%;min-width:0}
 
 /* Порядок вопросов использует общую компактную кнопку .order-chip. */
@@ -86,30 +83,21 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
 .katex{font-size:1.04em}
 .card-b .katex-display{font-size:.96em}
 .footer{color:var(--mute);font-size:11px;text-align:center;padding:17px 4px 0}
-.thanks{margin:24px 0;padding:40px 24px;text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.08);animation:thanksIn .55s ease both}
-.thanks-mark{font:600 64px/1 ui-serif,Georgia,"Times New Roman",serif;color:var(--acc);margin-bottom:14px}
-.thanks-t{margin:0 0 14px;font:600 22px/1.35 ui-serif,Georgia,"Times New Roman",serif;color:var(--ink)}
-.thanks-contact{margin:0;color:var(--mute);font:15px/1.5 -apple-system,system-ui,sans-serif;overflow-wrap:anywhere}
-.thanks-contact a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
-@keyframes thanksIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:380px){
   .hdr h1{font-size:19px}
-  .authors{font-size:14px;padding-right:4px}
   .theme{width:42px;height:42px}
 }
 @media(max-width:340px){
   .hdr h1{font-size:18px}
-  .authors{font-size:13px}
 }
 @media(max-width:360px){
   .app{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
   .card{padding:12px}
   .card-b{font-size:16px}
   .katex{font-size:1em}
-  .thanks{padding:32px 18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thanks{animation:none}*,*::before,*::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 <link rel="stylesheet" href="../../assets/css/mathlab-theme.css">
 <script src="../../assets/js/mathlab-theme.js"></script>
@@ -128,7 +116,7 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 
   <header class="hdr">
-    <button id="authors" class="authors" type="button" aria-pressed="false">От авторов</button>
+    <span class="course-mark" role="img" aria-label="Множество действительных чисел">ℝ</span>
     <h1>Высшая алгебра</h1>
     <button id="theme" class="theme" type="button" aria-label="Переключить тему">🌙</button>
   </header>
@@ -225,13 +213,6 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
       </div>
       <button class="btn" id="mistakes-next" type="button" hidden>Дальше</button>
       <button class="btn alt" id="mistakes-stop" type="button">Закончить</button>
-    </div>
-  </section>
-  <section id="authors-view" class="view" hidden aria-label="От авторов">
-    <div class="thanks">
-      <div class="thanks-mark" aria-hidden="true">ℝ</div>
-      <p class="thanks-t">Спасибо, что пользуетесь этим тренажёром!</p>
-      <p class="thanks-contact">Предложения по улучшению: <a href="mailto:violenceful@gmail.com">violenceful@gmail.com</a></p>
     </div>
   </section>
   </div>
@@ -10550,36 +10531,16 @@ function switchTab(tab){
   const nextTab=['ref','recall','test','errors'].includes(tab)?tab:'ref';
   if(trainerShellController){trainerShellController.setActive(nextTab);return;}
   currentTab=nextTab;
-  const stage=$('view-stage');
-  if(stage)stage.classList.remove('showing-authors');
   const isRef=currentTab==='ref';
   const isRecall=currentTab==='recall';
   $('ref-view').hidden=!isRef;
   $('recall-view').hidden=!isRecall;
   $('test-view').hidden=currentTab!=='test';
   $('mistakes-view').hidden=currentTab!=='errors';
-  $('authors-view').hidden=true;
-  $('authors').setAttribute('aria-pressed','false');
   $('tab-ref').setAttribute('aria-selected',String(isRef));
   $('tab-recall').setAttribute('aria-selected',String(isRecall));
   $('tab-test').setAttribute('aria-selected',String(currentTab==='test'));
   $('tab-errors').setAttribute('aria-selected',String(currentTab==='errors'));
-}
-function toggleAuthors(){
-  const stage=$('view-stage');
-  if(stage&&stage.classList.contains('showing-authors')){
-    stage.classList.remove('showing-authors');
-    switchTab(currentTab);
-    return;
-  }
-  // Авторский экран накладывается поверх активного режима, не меняя высоту страницы.
-  $('authors-view').hidden=false;
-  if(stage)stage.classList.add('showing-authors');
-  $('authors').setAttribute('aria-pressed','true');
-  $('tab-ref').setAttribute('aria-selected','false');
-  $('tab-recall').setAttribute('aria-selected','false');
-  $('tab-test').setAttribute('aria-selected','false');
-  $('tab-errors').setAttribute('aria-selected','false');
 }
 var chapterPickerControllers = Object.create(null);
 function buildChapterPicker(pickerId,active,onPick){
@@ -10799,16 +10760,11 @@ var testQuizController=window.MathLabQuiz.bindSingleChoice({
 });
 
 $('theme').addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
-$('authors').addEventListener('click',toggleAuthors);
 trainerShellController=window.MathLabTrainerShell.bindTabs({
   root:document,
   initialTab:'ref',
   onChange:function(tab){
     currentTab=tab;
-    const stage=$('view-stage');
-    if(stage)stage.classList.remove('showing-authors');
-    $('authors-view').hidden=true;
-    $('authors').setAttribute('aria-pressed','false');
     if(tab==='errors')mistakesRender();
   }
 });

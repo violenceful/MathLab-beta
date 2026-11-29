@@ -15,7 +15,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system
 
 
 
-.hdr h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 clamp(17px,5.2vw,22px)/1.2 ui-serif,Georgia,"Times New Roman",serif;margin:0;white-space:nowrap;text-align:center;pointer-events:none}
+.hdr h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 104px);overflow:hidden;text-overflow:ellipsis;font:600 clamp(17px,5.2vw,22px)/1.2 ui-serif,Georgia,"Times New Roman",serif;margin:0;white-space:nowrap;text-align:center;pointer-events:none}
+.course-mark{display:flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:var(--surf);color:var(--acc);font:500 28px/1 "Cambria Math","STIX Two Math","Segoe UI Symbol",Georgia,serif}
 
 .theme:active{transform:scale(0.95)}
 
@@ -44,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system
   .formula{font-size:15px;padding:7px 4px}
 }
 @media (max-width:340px){
-  .authors{font-size:12px;padding-left:3px;padding-right:3px}
+
   .hdr h1{font-size:16px}
 }
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -71,16 +72,9 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
 
 #xres .card{margin-top:12px;margin-bottom:0}
 #xhead{font-size:17px}
-.hdr-l{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
-.authors{border:0;background:none;color:var(--mute);font:500 14px -apple-system,system-ui,sans-serif;min-height:44px;padding:0 7px;cursor:pointer;opacity:.75;text-decoration:underline dotted;text-underline-offset:3px}
-.authors[aria-pressed="true"]{color:var(--acc);opacity:1}
-.thanks{margin:24px 0;padding:40px 24px;text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.08);animation:thanksIn .55s ease both}
-.thanks-mark{font:600 64px/1 ui-serif,Georgia,"Times New Roman",serif;color:var(--acc);margin-bottom:14px}
-.thanks-t{margin:0;font:600 22px/1.35 ui-serif,Georgia,"Times New Roman",serif;color:var(--ink)}
-.thanks-contact{margin:18px 0 0;font:15px/1.5 -apple-system,system-ui,sans-serif;color:var(--mute);overflow-wrap:anywhere}
-.thanks-contact a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
-@keyframes thanksIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.thanks{animation:none}}
+
+
+
 .pstem{font:20px/1.5 ui-serif,Georgia,"Times New Roman",serif;color:var(--ink);overflow-x:auto;overflow-y:hidden}
 .hint{background:var(--tag-bg);border-radius:10px;padding:10px 12px;margin-top:8px;font:16px/1.45 ui-serif,Georgia,"Times New Roman",serif;color:var(--ink)}
 #pres .card{margin-top:12px;margin-bottom:0}
@@ -99,7 +93,7 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
 
 /* Финальная мобильная подстройка: сохраняем зазор в шапке на экранах 320–340 px. */
 @media (max-width:340px){
-  .authors{font-size:11px;padding-left:0;padding-right:0;letter-spacing:-.2px}
+
   .hdr h1{font-size:15px}
 }
 </style>
@@ -122,7 +116,7 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 
   <header class="hdr">
-    <button id="authors" class="authors" type="button" aria-pressed="false">От авторов</button>
+    <span class="course-mark" role="img" aria-label="Интеграл">∫</span>
     <h1>Интегрирование</h1>
     <button id="theme" class="theme" type="button" aria-label="Переключить тему">🌙</button>
   </header>
@@ -164,14 +158,7 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
     </div>
     <button class="btn alt" id="rnext" type="button">Следующая</button>
   </section>
-  <section id="aview" hidden aria-label="От авторов">
-    <div class="thanks">
-      <div class="thanks-mark" aria-hidden="true">∫</div>
-      <p class="thanks-t">Спасибо, что пользуетесь этим тренажёром!</p>
-      <p class="thanks-contact">Предложения по улучшению: <a href="mailto:violenceful@gmail.com">violenceful@gmail.com</a></p>
-    </div>
-  </section>
-  <section id="pview" data-view="task" role="tabpanel" tabindex="0" hidden aria-label="Задачи на вычисление">
+<section id="pview" data-view="task" role="tabpanel" tabindex="0" hidden aria-label="Задачи на вычисление">
     <div class="chapter-picker" id="pchips" aria-label="Блок задач"></div>
     <div class="summary" id="psum"></div>
     <button class="btn alt" id="treset" type="button">Сбросить решённые задачи</button>
@@ -1137,14 +1124,10 @@ buildQSelect('qsel', activeQ, function(v){ activeQ = v; render(); });
 $('theme').addEventListener('click', toggleTheme);
 
 /* === Общая навигация вкладок MathLab === */
-var curTab = 'ref';
 var trainerTabController = window.MathLabTrainerShell.bindTabs({
   root:document,
   initialTab:'ref',
   onChange:function(tab){
-    curTab=tab;
-    $('aview').hidden=true;
-    $('authors').setAttribute('aria-pressed','false');
     if(tab==='mist') mistRender();
   }
 });
@@ -3634,22 +3617,7 @@ mistBadge = window.MathLabErrorBadge.attach({
 });
 mistRender();
 
-/* === «От авторов» === */
 
-$('authors').addEventListener('click', function(){
-  if(!$('aview').hidden){
-    var back = document.querySelector('.tabs button[data-tab="' + curTab + '"]');
-    if(back) back.click();
-    return;
-  }
-  ['ref-view', 'recall', 'tableview', 'testview', 'mview', 'pview'].forEach(function(id){
-    var el = $(id);
-    if(el) el.hidden = true;
-  });
-  document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', 'false'); });
-  $('aview').hidden = false;
-  $('authors').setAttribute('aria-pressed', 'true');
-});
 
 /* === Режим «Задачи» === */
 var TASKS = [

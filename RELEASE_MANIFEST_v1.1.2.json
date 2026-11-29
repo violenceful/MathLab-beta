@@ -1,0 +1,84 @@
+{
+  "project": "MathLab",
+  "version": "1.1.2",
+  "release_status": "local_release_candidate_pending_user_acceptance",
+  "release_date": "2026-11-29",
+  "based_on": "MathLab_v1.1.1_Full_Project.zip",
+  "based_on_sha256": "477b6a01b8b3cd1b73abade3b514c0a45248bd8ef2e43f2211b01b9d70d7f986",
+  "changes": {
+    "catalogue": [
+      "Removed the display of available mode counts/lists from all three active trainer cards.",
+      "Kept course names, short descriptions, availability status, and navigation arrows.",
+      "Retained the existing three planned course cards: Derivatives, Series, and Trigonometry."
+    ],
+    "limits_trainer": [
+      "Styled the lim header mark as the same 44 by 44 circular light-surface badge used by the real-number and integral marks.",
+      "Kept the course title centered and all six trainer modes unchanged."
+    ],
+    "documentation": [
+      "Replaced PROJECT_INSTRUCTIONS_v2.1.md with PROJECT_INSTRUCTIONS_v2.2.md.",
+      "Replaced TRAINER_TEMPLATE_v2.1.md with TRAINER_TEMPLATE_v2.2.md.",
+      "Updated the source map with the three planned trainers, currently available source PDFs, and the missing Trigonometry source prerequisite.",
+      "Updated README, changelog, Limits audit pointer, and release documentation."
+    ]
+  },
+  "preserved_learning_content": {
+    "algebra_cards": 321,
+    "algebra_test_questions": 291,
+    "integration_theory_cards": 79,
+    "integration_reference_items": 33,
+    "integration_test_questions": 119,
+    "integration_tasks": 128,
+    "limits_theory_cards": 104,
+    "limits_test_questions": 324,
+    "limits_table_formulas": 13,
+    "limits_tasks": 47,
+    "limits_exam_questions": 23,
+    "limits_modes": 6
+  },
+  "limits_integration_source_archive": {
+    "filename": "MathLab_v1.0.1 с Пределами.zip",
+    "sha256": "6c3dd93ac8c60151eef71b91e3613cc6293be99095ec732a90cb3819a56dd68f"
+  },
+  "validation": {
+    "automated_tests_passed": 24,
+    "automated_tests_total": 24,
+    "javascript_node_check": "48 JavaScript files passed",
+    "inline_javascript_blocks": "4 active HTML inline-script blocks passed node --check",
+    "html_files_checked": 5,
+    "html_ids_checked": 286,
+    "aria_controls_checked": 20,
+    "css_files_parsed": 6,
+    "embedded_css_blocks_parsed": 3,
+    "local_html_resources_checked": 66,
+    "css_parse_and_local_urls": "passed; all local CSS url() references resolved or use data URIs",
+    "zip_integrity": "passed; final GitHub Desktop update archive contains 74 project files",
+    "visual_chromium": "not_completed; headless Chromium did not complete rendering",
+    "safari_iphone": "not_tested"
+  },
+  "publication": {
+    "github_pages_updated": false,
+    "push_to_origin_main": false,
+    "deployment_package_prepared": true,
+    "deployment_method": "GitHub Desktop local repository; GitHub Pages Deploy from branch main / (root)",
+    "deployment_guide": "docs/GITHUB_PAGES_DEPLOYMENT_v1.1.2.md"
+  },
+  "deployment_package": {
+    "filename": "MathLab_v1.1.2_GitHub_Desktop_Update_Final.zip",
+    "includes_nojekyll": true,
+    "archive_layout": "project files at ZIP root; no enclosing MathLab_v1.1.2 directory",
+    "excluded": [
+      "backups/ (obsolete source snapshots; keep backups outside repository)",
+      "RELEASE_MANIFEST_v1.1.1.json (superseded)",
+      "docs/PROJECT_FINAL_AUDIT_v1.1.1.md (superseded)"
+    ],
+    "retained_non_runtime_project_files": [
+      "docs/ (current instructions, sources, coverage maps and audits)",
+      "tests/ (regression suite for future maintenance)",
+      "templates/ (starter template for the next three trainers)",
+      "README.md and current release manifest"
+    ],
+    "archive_entry_count": 74,
+    "backup_policy": "No backups/ folder or historical v1.1.1 release/audit snapshots are included; local backups must be stored outside the repository."
+  }
+}

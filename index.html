@@ -32,7 +32,7 @@
       <section aria-labelledby="available-heading">
         <div class="ml-section-heading">
           <h2 id="available-heading">Тренажёры</h2>
-          <span>2 курса уже доступны</span>
+          <span>3 курса уже доступны</span>
         </div>
 
         <div class="ml-grid">
@@ -42,7 +42,6 @@
             <p>Комплексные числа, матрицы, определители, линейные пространства и другие темы курса.</p>
             <span class="ml-card-bottom">
               <span class="ml-status ml-status-ready">Доступен</span>
-              <span class="ml-card-modes">Конспект · Формулировки · Тест</span>
               <span class="ml-card-arrow" aria-hidden="true">↗</span>
             </span>
           </a>
@@ -53,7 +52,16 @@
             <p>Теория интегралов, методы вычисления, справочные формулы и практические задачи.</p>
             <span class="ml-card-bottom">
               <span class="ml-status ml-status-ready">Доступен</span>
-              <span class="ml-card-modes">6 учебных режимов</span>
+              <span class="ml-card-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+
+          <a class="ml-card" href="trainers/limits/index.html">
+            <span class="ml-card-icon" aria-hidden="true">lim</span>
+            <h3>Пределы</h3>
+            <p>Пределы последовательностей и функций, замечательные пределы, асимптотика и непрерывность.</p>
+            <span class="ml-card-bottom">
+              <span class="ml-status ml-status-ready">Доступен</span>
               <span class="ml-card-arrow" aria-hidden="true">↗</span>
             </span>
           </a>
@@ -66,11 +74,6 @@
           <span>Будущие разделы</span>
         </div>
         <div class="ml-grid">
-          <article class="ml-card ml-card-planned">
-            <span class="ml-card-icon" aria-hidden="true">lim</span>
-            <h3>Пределы</h3>
-            <p>Теория пределов последовательностей и функций.</p>
-          </article>
           <article class="ml-card ml-card-planned">
             <span class="ml-card-icon" aria-hidden="true">f′</span>
             <h3>Производные</h3>
@@ -90,9 +93,49 @@
       </section>
     </main>
 
+    <section class="ml-author-section" aria-label="Информация об авторах">
+      <button id="authors-button" class="ml-author-button" type="button" aria-haspopup="dialog" aria-controls="authors-dialog">
+        <span aria-hidden="true">✦</span>
+        <span>От авторов</span>
+      </button>
+    </section>
+
     <footer class="ml-footer">
-      <span>MathLab · версия 1.0.1</span>
+      <span>MathLab · версия 1.1.2</span>
     </footer>
   </div>
+
+  <dialog id="authors-dialog" class="ml-authors-dialog" aria-labelledby="authors-dialog-title">
+    <div class="ml-authors-card">
+      <div class="ml-authors-mark" aria-hidden="true">M</div>
+      <p id="authors-dialog-title" class="ml-authors-title">Спасибо, что пользуетесь тренажерами!</p>
+      <p class="ml-authors-contact">Предложения по улучшению: <a href="mailto:violenceful@gmail.com">violenceful@gmail.com</a></p>
+      <button id="authors-dialog-close" class="ml-authors-close" type="button">Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+  (function(){
+    'use strict';
+    var openButton = document.getElementById('authors-button');
+    var dialog = document.getElementById('authors-dialog');
+    var closeButton = document.getElementById('authors-dialog-close');
+    if (!openButton || !dialog || !closeButton) return;
+    openButton.addEventListener('click', function(){
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+    closeButton.addEventListener('click', function(){
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    });
+    dialog.addEventListener('click', function(event){
+      if (event.target === dialog) {
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      }
+    });
+  })();
+  </script>
 </body>
 </html>

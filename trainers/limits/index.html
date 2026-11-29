@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f5f7">
+  <meta name="description" content="Тренажёр MathLab по теории пределов: последовательности, пределы функций и непрерывность.">
+  <title>Теория пределов — MathLab</title>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-theme.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-components.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-shell.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../../assets/js/mathlab-theme.js"></script>
+  <script defer src="../../assets/js/mathlab-quiz.js"></script>
+  <script defer src="../../assets/js/mathlab-error-badge.js"></script>
+  <script defer src="../../assets/js/mathlab-trainer-shell.js"></script>
+  <script defer src="../../assets/js/mathlab-chapter-picker.js"></script>
+  <script defer src="../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="./data/registry.js"></script>
+  <script defer src="./data/foundations.js"></script>
+  <script defer src="./data/sequences.js"></script>
+  <script defer src="./data/function-limits.js"></script>
+  <script defer src="./data/continuity.js"></script>
+  <script defer src="./data/limits-table.js"></script>
+  <script defer src="./data/tests-foundations.js"></script>
+  <script defer src="./data/tests-foundations-logic.js"></script>
+  <script defer src="./data/tests-sequences.js"></script>
+  <script defer src="./data/tests-functions.js"></script>
+  <script defer src="./data/tasks.js"></script>
+  <script defer src="./recall.js"></script>
+  <script defer src="./table.js"></script>
+  <script defer src="./test.js"></script>
+  <script defer src="./tasks.js"></script>
+  <script defer src="./errors.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app" id="limits-app">
+    <div class="mathlab-backbar" aria-label="Навигация MathLab">
+      <a class="mathlab-home-link" href="../../index.html" aria-label="Вернуться на главную MathLab">← Все тренажёры</a>
+      <span class="mathlab-backbar-label">MathLab</span>
+    </div>
+
+    <header class="hdr">
+      <span class="limits-header-side" aria-hidden="true">lim</span>
+      <h1>Теория пределов</h1>
+      <button class="theme" type="button" data-mathlab-theme-toggle aria-label="Переключить тему">🌙</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Режимы тренажёра">
+      <button id="limits-tab-ref" role="tab" type="button" data-tab="ref" aria-selected="true" aria-controls="limits-view-ref">Конспект</button>
+      <button id="limits-tab-recall" role="tab" type="button" data-tab="recall" aria-selected="false" aria-controls="limits-view-recall">Формулировки</button>
+      <button id="limits-tab-test" role="tab" type="button" data-tab="test" aria-selected="false" aria-controls="limits-view-test">Тест</button>
+      <button id="limits-tab-table" role="tab" type="button" data-tab="table" aria-selected="false" aria-controls="limits-view-table">Таблица</button>
+      <button id="limits-tab-mist" role="tab" type="button" data-tab="mist" aria-selected="false" aria-controls="limits-view-mist" aria-label="Ошибки">Ошибки</button>
+      <button id="limits-tab-task" role="tab" type="button" data-tab="task" aria-selected="false" aria-controls="limits-view-task">Задачи</button>
+    </nav>
+
+    <main>
+      <section id="limits-view-ref" data-view="ref" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-ref">
+        <div class="chapter-picker" id="limits-topic-picker" aria-label="Фильтр по теме конспекта"></div>
+        <div class="tools">
+          <select id="limits-question-filter" class="qsel" aria-label="Фильтр по экзаменационному вопросу">
+            <option value="">Все вопросы экзамена</option>
+          </select>
+        </div>
+        <div class="summary" id="limits-summary" aria-live="polite"></div>
+        <div id="limits-notes" aria-label="Теоретические карточки"></div>
+      </section>
+
+      <section id="limits-view-recall" data-view="recall" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-recall" hidden>
+        <div class="chapter-picker" id="limits-recall-topic-picker" aria-label="Фильтр по теме формулировок"></div>
+        <div class="tools">
+          <select id="limits-recall-question-filter" class="qsel" aria-label="Фильтр по экзаменационному вопросу">
+            <option value="">Все вопросы экзамена</option>
+          </select>
+          <button class="chip order-chip" id="limits-recall-order" type="button" aria-pressed="false">Порядок: случайно</button>
+        </div>
+        <div class="summary" id="limits-recall-summary" aria-live="polite"></div>
+        <button class="btn alt" id="limits-recall-reset" type="button">Сбросить выученные формулировки</button>
+        <div class="q limits-recall-question">
+          <small id="limits-recall-source"></small>
+          <h3 id="limits-recall-title"></h3>
+        </div>
+        <label class="limits-recall-input-label" for="limits-recall-input">Воспроизведи определение или теорему</label>
+        <textarea id="limits-recall-input" rows="5" placeholder="Напиши формулировку своими словами"></textarea>
+        <button class="btn" id="limits-recall-check" type="button">Проверка</button>
+        <button class="btn alt" id="limits-recall-restart" type="button" hidden>Начать заново</button>
+        <div id="limits-recall-result" hidden aria-live="polite">
+          <div class="card">
+            <div class="card-s" id="limits-recall-result-source"></div>
+            <div class="card-b" id="limits-recall-result-body"></div>
+          </div>
+          <div class="limits-recall-grade">
+            <button class="btn alt" id="limits-recall-unknown" type="button">Не знал</button>
+            <button class="btn" id="limits-recall-known" type="button">Знал</button>
+          </div>
+        </div>
+        <button class="btn alt limits-recall-next" id="limits-recall-next" type="button">Следующая</button>
+      </section>
+      <section id="limits-view-test" data-view="test" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-test" hidden>
+        <div class="chapter-picker" id="limits-test-topic-picker" aria-label="Фильтр по теме теста"></div>
+        <div class="tools">
+          <select id="limits-test-question-filter" class="qsel" aria-label="Фильтр по вопросу экзамена">
+            <option value="">Все вопросы экзамена</option>
+          </select>
+          <button class="chip order-chip" id="limits-test-order" type="button" aria-pressed="false">Порядок: случайно</button>
+        </div>
+        <div class="summary" id="limits-test-summary" aria-live="polite"></div>
+        <button class="btn alt" id="limits-test-restart" type="button">Перезапустить тест</button>
+        <div class="q limits-test-question">
+          <small id="limits-test-source"></small>
+          <h3 id="limits-test-stem"></h3>
+        </div>
+        <div class="opts" id="limits-test-options"></div>
+        <button class="btn" id="limits-test-check" type="button" disabled>Проверить ответ</button>
+        <div class="card limits-test-result" id="limits-test-result" hidden aria-live="polite">
+          <div class="card-t" id="limits-test-result-head"></div>
+          <div class="card-t">Разбор</div>
+          <div class="card-b" id="limits-test-trap"></div>
+          <div class="card-t">Связанная теория</div>
+          <div class="card-b" id="limits-test-theory"></div>
+          <div class="card-s" id="limits-test-result-source"></div>
+        </div>
+        <button class="btn" id="limits-test-next" type="button">Следующая</button>
+      </section>
+      <section id="limits-view-table" data-view="table" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-table" hidden>
+        <div class="chapter-picker" id="limits-table-topic-picker" aria-label="Раздел таблицы пределов"></div>
+        <div class="tools">
+          <button class="chip" id="limits-table-hide" type="button" aria-pressed="false">Скрыть ответы</button>
+        </div>
+        <div class="summary" id="limits-table-summary" aria-live="polite"></div>
+        <div id="limits-table-body" aria-label="Справочные формулы пределов"></div>
+      </section>
+      <section id="limits-view-mist" data-view="mist" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-mist" hidden>
+        <div id="limits-errors-menu">
+          <div class="chapter-picker" id="limits-errors-topic-picker" aria-label="Фильтр ошибок по теме"></div>
+          <div class="summary" id="limits-errors-summary" aria-live="polite"></div>
+          <button class="btn" id="limits-errors-start" type="button">Повторить сейчас</button>
+          <div class="limits-errors-list" id="limits-errors-list" aria-label="Список ошибок"></div>
+          <button class="btn alt" id="limits-errors-clear" type="button" hidden>Очистить список ошибок</button>
+        </div>
+        <div id="limits-errors-train" hidden>
+          <div class="summary" id="limits-errors-progress" aria-live="polite"></div>
+          <div class="q limits-errors-question">
+            <small id="limits-errors-source"></small>
+            <h3 id="limits-errors-stem"></h3>
+          </div>
+          <div class="opts" id="limits-errors-options"></div>
+          <button class="btn" id="limits-errors-check" type="button" hidden>Проверить ответ</button>
+          <div class="card limits-errors-result" id="limits-errors-result" hidden aria-live="polite">
+            <div class="card-t" id="limits-errors-result-head"></div>
+            <div class="card-t">Разбор ответа</div>
+            <div class="card-b" id="limits-errors-result-trap"></div>
+            <div class="card-t">Связанная теория</div>
+            <div class="card-b" id="limits-errors-result-body"></div>
+            <div class="card-s" id="limits-errors-result-source"></div>
+          </div>
+          <div class="row2 limits-errors-grade" id="limits-errors-grade" hidden>
+            <button class="btn alt" id="limits-errors-unknown" type="button">Не знал</button>
+            <button class="btn" id="limits-errors-known" type="button">Знал</button>
+          </div>
+          <button class="btn" id="limits-errors-next" type="button" hidden>Дальше</button>
+          <button class="btn alt limits-errors-stop" id="limits-errors-stop" type="button">Закончить</button>
+        </div>
+      </section>
+      <section id="limits-view-task" data-view="task" role="tabpanel" tabindex="0" aria-labelledby="limits-tab-task" hidden>
+        <div class="chapter-picker" id="limits-task-topic-picker" aria-label="Блок практических задач"></div>
+        <div class="summary" id="limits-task-summary" aria-live="polite"></div>
+        <button class="btn alt" id="limits-task-reset" type="button">Сбросить решённые задачи</button>
+        <div class="q limits-task-question">
+          <small id="limits-task-source"></small>
+          <div class="limits-task-stem" id="limits-task-stem"></div>
+        </div>
+        <div id="limits-task-hints" aria-live="polite"></div>
+        <div class="limits-task-controls" id="limits-task-controls">
+          <div class="row2">
+            <button class="btn alt" id="limits-task-hint" type="button">Подсказка</button>
+            <button class="btn" id="limits-task-show" type="button">Показать ответ</button>
+          </div>
+        </div>
+        <button class="btn alt" id="limits-task-restart" type="button" hidden>Начать заново</button>
+        <div id="limits-task-result" hidden aria-live="polite">
+          <div class="card">
+            <div class="card-t">Ответ</div>
+            <div class="card-b" id="limits-task-answer"></div>
+            <div class="card-t">Разбор</div>
+            <div class="card-b" id="limits-task-solution"></div>
+            <div class="card-t" id="limits-task-check-title">Проверка</div>
+            <div class="card-b" id="limits-task-check"></div>
+            <div class="card-s" id="limits-task-result-source"></div>
+          </div>
+          <div class="row2 limits-task-grade">
+            <button class="btn alt" id="limits-task-unsolved" type="button">Не решил</button>
+            <button class="btn" id="limits-task-solved" type="button">Решил</button>
+          </div>
+        </div>
+        <button class="btn alt limits-task-next" id="limits-task-next" type="button">Следующая</button>
+      </section>
+    </main>
+    <footer class="limits-footer">MathLab · Теория пределов · версия 1.1.2</footer>
+  </div>
+</body>
+</html>

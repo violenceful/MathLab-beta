@@ -1,0 +1,221 @@
+* { box-sizing: border-box; }
+html {
+  min-height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+#limits-app .hdr h1 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-width: calc(100% - 112px);
+  overflow: hidden;
+  color: var(--ink);
+  font: 600 clamp(17px, 5.2vw, 22px)/1.2 ui-serif, Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.limits-header-side {
+  display: inline-flex;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--acc);
+  font: 600 16px/1 ui-serif, Georgia, serif;
+  letter-spacing: -0.06em;
+}
+.limits-section { margin-top: 24px; }
+.limits-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--acc);
+  font: 600 18px/1.3 ui-serif, Georgia, serif;
+}
+.limits-count {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--tag-bg);
+  color: var(--mute);
+  font: 600 12px -apple-system, system-ui, sans-serif;
+  white-space: nowrap;
+}
+#limits-app .card-b b { color: var(--acc); font-weight: 700; }
+#limits-app .card-s { overflow-wrap: anywhere; }
+#limits-app .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 8px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--formula-bg);
+}
+.limits-stage-placeholder {
+  margin-top: 4px;
+  padding: 20px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--surf);
+  color: var(--mute);
+  text-align: center;
+}
+.limits-stage-placeholder strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font: 600 17px/1.35 ui-serif, Georgia, serif;
+}
+.limits-stage-placeholder p { margin: 0; font-size: 14px; }
+.limits-footer {
+  padding: 20px 4px 0;
+  color: var(--mute);
+  font-size: 11px;
+  text-align: center;
+}
+@media (max-width: 380px) {
+  #limits-app .hdr h1 { max-width: calc(100% - 104px); }
+}
+@media (max-width: 360px) {
+  #limits-app .card { padding: 12px; }
+  #limits-app .card-b { font-size: 16px; }
+}
+@media (max-width: 340px) {
+  #limits-app .hdr h1 { font-size: 15px; }
+}
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+
+/* Active recall mode — scoped to the Limits trainer. */
+#limits-view-recall .limits-recall-question { margin-top: 4px; }
+#limits-view-recall .limits-recall-question h3 { margin: 0; font: 600 18px/1.35 ui-serif, Georgia, "Times New Roman", serif; color: var(--ink); }
+#limits-view-recall .limits-recall-question small { display: block; margin-bottom: 6px; color: var(--mute); font: 14px/1.35 -apple-system, system-ui, sans-serif; }
+#limits-view-recall .limits-recall-input-label { display: block; margin: 12px 2px 6px; color: var(--mute); font: 14px/1.35 -apple-system, system-ui, sans-serif; }
+#limits-view-recall textarea { display: block; width: 100%; min-height: 110px; box-sizing: border-box; margin: 0; padding: 12px; resize: vertical; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surf); color: var(--ink); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+#limits-view-recall textarea::placeholder { color: var(--mute); }
+#limits-view-recall textarea:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+#limits-view-recall .limits-recall-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+#limits-view-recall .limits-recall-grade .btn { margin-top: 0; }
+#limits-view-recall .limits-recall-next { margin-top: 14px; }
+#limits-view-recall .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 360px) {
+  #limits-view-recall .limits-recall-grade { gap: 7px; }
+  #limits-view-recall .limits-recall-grade .btn { padding-left: 8px; padding-right: 8px; font-size: 15px; }
+}
+
+
+/* Limits reference table — two approved groups, using shared MathLab card UI. */
+#limits-view-table .limits-table-section { margin-top: 24px; }
+#limits-view-table .limits-table-section:first-child { margin-top: 4px; }
+#limits-view-table .limits-table-card { margin-top: 10px; }
+#limits-view-table .limits-table-formula { min-width: 0; }
+#limits-view-table .limits-table-formula .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 8px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--formula-bg);
+}
+#limits-view-table .limits-table-conditions {
+  margin: 6px 2px 0;
+  color: var(--mute);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+#limits-view-table .limits-table-reveal { margin-top: 9px; }
+#limits-view-table .limits-table-note {
+  margin-top: 7px;
+  color: var(--mute);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+
+/* Limits test mode uses the shared MathLab quiz components unchanged. */
+#limits-view-test #limits-test-check { margin-top: 12px; }
+#limits-view-test .limits-test-result { margin-top: 12px; }
+#limits-view-test .limits-test-result .card-t { margin-top: 10px; }
+#limits-view-test .limits-test-result .card-t:first-child { margin-top: 0; }
+#limits-view-test .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+
+/* Limits practice tasks — interaction and result layout parallel the Integration reference. */
+#limits-view-task > .chapter-picker { margin-bottom: 10px; }
+#limits-view-task .limits-task-question { margin-top: 4px; }
+#limits-view-task .limits-task-question small { display: block; margin-bottom: 6px; color: var(--mute); font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+#limits-view-task .limits-task-stem { color: var(--ink); font: 20px/1.5 ui-serif, Georgia, "Times New Roman", serif; overflow-x: auto; overflow-y: hidden; }
+#limits-view-task .limits-task-stem .katex-display { margin: 8px 0; }
+#limits-view-task .limits-task-hint { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--tag-bg); color: var(--ink); font: 16px/1.45 ui-serif, Georgia, "Times New Roman", serif; }
+#limits-view-task .limits-task-controls { margin-top: 10px; }
+#limits-view-task .limits-task-controls .row2,
+#limits-view-task .limits-task-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+#limits-view-task .limits-task-controls .btn,
+#limits-view-task .limits-task-grade .btn { min-width: 0; margin-top: 0; }
+#limits-view-task #limits-task-result .card { margin-top: 12px; margin-bottom: 0; }
+#limits-view-task #limits-task-result .card-t { margin-top: 10px; }
+#limits-view-task #limits-task-result .card-t:first-child { margin-top: 0; }
+#limits-view-task .limits-task-next { margin-top: 12px; }
+#limits-view-task .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 360px) {
+  #limits-view-task .limits-task-stem { font-size: 18px; }
+  #limits-view-task .limits-task-controls .row2,
+  #limits-view-task .limits-task-grade { gap: 7px; }
+  #limits-view-task .limits-task-controls .btn,
+  #limits-view-task .limits-task-grade .btn { padding-left: 8px; padding-right: 8px; font-size: 15px; }
+}
+
+/* Limits Errors mode — same two-stage menu/review layout as the Integration reference. */
+#limits-view-mist #limits-errors-menu > .chapter-picker { margin-bottom: 10px; }
+#limits-view-mist .limits-errors-list { margin-top: 12px; }
+#limits-view-mist .limits-errors-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surf);
+  color: var(--ink);
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+#limits-view-mist .limits-errors-row-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#limits-view-mist .limits-errors-row-title small { display: block; margin-top: 2px; color: var(--mute); font-size: 13px; }
+#limits-view-mist .limits-errors-row-due { flex: 0 0 auto; color: var(--mute); font-size: 13px; white-space: nowrap; }
+#limits-view-mist .limits-errors-question { margin-top: 4px; }
+#limits-view-mist .limits-errors-question small { display: block; margin-bottom: 6px; color: var(--mute); font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+#limits-view-mist .limits-errors-question h3 { margin: 0; color: var(--ink); font: 600 18px/1.35 ui-serif, Georgia, "Times New Roman", serif; }
+#limits-view-mist #limits-errors-check { margin-top: 12px; }
+#limits-view-mist .limits-errors-result { margin-top: 12px; }
+#limits-view-mist .limits-errors-result .card-t { margin-top: 10px; }
+#limits-view-mist .limits-errors-result .card-t:first-child { margin-top: 0; }
+#limits-view-mist .limits-errors-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+#limits-view-mist .limits-errors-grade .btn { min-width: 0; margin-top: 0; }
+#limits-view-mist .limits-errors-stop { margin-top: 12px; }
+#limits-view-mist .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 360px) {
+  #limits-view-mist .limits-errors-row { gap: 7px; padding: 9px 10px; }
+  #limits-view-mist .limits-errors-grade { gap: 7px; }
+  #limits-view-mist .limits-errors-grade .btn { padding-left: 8px; padding-right: 8px; font-size: 15px; }
+}

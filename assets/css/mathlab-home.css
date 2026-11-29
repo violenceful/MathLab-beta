@@ -194,15 +194,6 @@
   margin-top: auto;
 }
 
-.ml-card-modes {
-  min-width: 90px;
-  flex: 1 1 110px;
-  margin-right: auto;
-  color: var(--ml-muted);
-  font-size: 12px;
-  line-height: 1.35;
-}
-
 .ml-card-arrow {
   color: var(--ml-accent);
   font-size: 20px;
@@ -292,3 +283,115 @@
   .ml-top-note { font-size: 11px; letter-spacing: -0.02em; }
   .ml-theme-toggle { width: 42px; height: 42px; flex-basis: 42px; }
 }
+
+/* Home-page author button and accessible thank-you dialog. */
+.ml-author-section {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0 0;
+}
+
+.ml-author-button {
+  display: inline-flex;
+  min-width: 190px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid color-mix(in srgb, var(--ml-accent) 78%, #000000);
+  border-radius: 12px;
+  background: var(--ml-accent);
+  color: var(--accT);
+  box-shadow: var(--ml-shadow);
+  font: 650 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ml-author-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: var(--ml-shadow);
+}
+
+.ml-author-button:active { transform: scale(.98); }
+.ml-author-button:focus-visible,
+.ml-authors-close:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ml-accent) 65%, transparent);
+  outline-offset: 3px;
+}
+
+.ml-authors-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--ml-line);
+  border-radius: 22px;
+  background: var(--ml-surface);
+  color: var(--ml-ink);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, .24);
+}
+
+.ml-authors-dialog::backdrop {
+  background: rgba(8, 18, 28, .48);
+  backdrop-filter: blur(3px);
+}
+
+.ml-authors-card {
+  padding: 34px 26px 26px;
+  text-align: center;
+}
+
+.ml-authors-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 17px;
+  background: var(--ml-accent-soft);
+  color: var(--ml-accent);
+  font: 750 27px/1 Georgia, serif;
+}
+
+.ml-authors-title {
+  margin: 0;
+  font: 650 21px/1.35 Georgia, "Times New Roman", serif;
+}
+
+.ml-authors-contact {
+  margin: 15px 0 0;
+  color: var(--ml-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ml-authors-contact a {
+  color: var(--ml-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ml-authors-close {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 11px 16px;
+  border: 1px solid var(--ml-line);
+  border-radius: 12px;
+  background: var(--ml-surface);
+  color: var(--ml-ink);
+  font: 650 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-author-button { transition: none; }
+}
+
