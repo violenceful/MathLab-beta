@@ -1,13 +1,13 @@
 /* MathLab shared error-count badge.
-   Shows the number of active error items on a trainer's "Ошибки" tab.
-   Each trainer owns its own error storage and calls update() after mutations. */
+   Trainers provide active-error counts and the next scheduled due timestamp. */
 (function (global) {
   'use strict';
 
   function attach(config) {
     config = config || {};
+    var doc = global.document || (typeof document !== 'undefined' ? document : null);
     var button = typeof config.button === 'string'
-      ? document.querySelector(config.button)
+      ? (doc ? doc.querySelector(config.button) : null)
       : config.button;
     if (!button) {
       throw new Error('MathLabErrorBadge: the Errors tab button was not found.');
@@ -15,7 +15,7 @@
 
     var badge = button.querySelector('.mathlab-error-badge');
     if (!badge) {
-      badge = document.createElement('span');
+      badge = doc.createElement('span');
       badge.className = 'mathlab-error-badge';
       badge.hidden = true;
       badge.setAttribute('aria-hidden', 'true');
@@ -26,6 +26,30 @@
     var maxDisplay = Number.isFinite(config.maxDisplay) && config.maxDisplay >= 1
       ? Math.floor(config.maxDisplay)
       : 99;
+    var timer = null;
+    var destroyed = false;
+
+    function clearRefreshTimer() {
+      if (timer !== null && typeof global.clearTimeout === 'function') {
+        global.clearTimeout(timer);
+      }
+      timer = null;
+    }
+
+    function scheduleRefresh() {
+      clearRefreshTimer();
+      if (destroyed || typeof config.getNextUpdateAt !== 'function' || typeof global.setTimeout !== 'function') return;
+      var nextAt;
+      try { nextAt = Number(config.getNextUpdateAt()); }
+      catch (error) { return; }
+      if (!Number.isFinite(nextAt) || nextAt <= Date.now()) return;
+      // Browsers cap a single timeout near 24.8 days. Re-check long delays in chunks.
+      var delay = Math.min(Math.max(0, nextAt - Date.now()) + 25, 2147483647);
+      timer = global.setTimeout(function () {
+        timer = null;
+        refresh();
+      }, delay);
+    }
 
     function update(value) {
       var count = Number(value);
@@ -36,10 +60,12 @@
       badge.textContent = count > maxDisplay ? String(maxDisplay) + '+' : String(count);
       button.setAttribute('data-error-count', String(count));
       button.setAttribute('aria-label', count > 0 ? label + ': ' + count : label);
+      scheduleRefresh();
       return count;
     }
 
     function refresh() {
+      if (destroyed) return 0;
       if (typeof config.getCount !== 'function') return update(0);
       try {
         return update(config.getCount());
@@ -48,12 +74,25 @@
       }
     }
 
+    function onFocus() { refresh(); }
+    function onVisibilityChange() {
+      if (!doc || doc.visibilityState !== 'hidden') refresh();
+    }
+
+    if (typeof global.addEventListener === 'function') global.addEventListener('focus', onFocus);
+    if (doc && typeof doc.addEventListener === 'function') doc.addEventListener('visibilitychange', onVisibilityChange);
+
     refresh();
 
     return {
       update: update,
       refresh: refresh,
       destroy: function () {
+        if (destroyed) return;
+        destroyed = true;
+        clearRefreshTimer();
+        if (typeof global.removeEventListener === 'function') global.removeEventListener('focus', onFocus);
+        if (doc && typeof doc.removeEventListener === 'function') doc.removeEventListener('visibilitychange', onVisibilityChange);
         if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
         button.removeAttribute('data-error-count');
         button.setAttribute('aria-label', label);

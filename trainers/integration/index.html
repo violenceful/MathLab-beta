@@ -24,6 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system
 
 
 .btn.show{margin-top:8px}
+#xrestart{margin-bottom:14px}
 
 
 .sec{margin-top:24px}
@@ -3328,8 +3329,18 @@ var DAY_MS = 86400000;
 var mist = {};                // ключ 't:q001' (тест) или 'c:c05' (формулировка) -> {box, due, wrong}
 var mistSec = null;
 var mistBadge = null;
+function mistDueCount(){
+  var now = Date.now();
+  return Object.keys(mist).filter(function(key){ return mist[key] && Number(mist[key].due) <= now; }).length;
+}
+function mistNextDueAt(){
+  var now = Date.now();
+  var future = Object.keys(mist).map(function(key){ return Number(mist[key] && mist[key].due); })
+    .filter(function(due){ return Number.isFinite(due) && due > now; });
+  return future.length ? Math.min.apply(null, future) : null;
+}
 function mistUpdateBadge(){
-  if(mistBadge) mistBadge.update(Object.keys(mist).length);
+  if(mistBadge) mistBadge.refresh();
 }
 var TESTS_BY_ID = {};
 TESTS.forEach(function(t){ TESTS_BY_ID[t.id] = t; });
@@ -3391,6 +3402,7 @@ function mistGrade(key, ok){
   }
   m.due = Date.now() + MIST_STEPS[m.box - 1] * DAY_MS;
   mistSave();
+  mistUpdateBadge();
   return 'next';
 }
 
@@ -3613,7 +3625,8 @@ mistLoad();
 mistBadge = window.MathLabErrorBadge.attach({
   button: document.querySelector('.tabs button[data-tab="mist"]'),
   label: 'Ошибки',
-  getCount: function(){ return Object.keys(mist).length; }
+  getCount: mistDueCount,
+  getNextUpdateAt: mistNextDueAt
 });
 mistRender();
 

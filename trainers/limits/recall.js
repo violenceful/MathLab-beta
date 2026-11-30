@@ -83,16 +83,12 @@
           ? parsed.items : {};
         var key = 'c:' + itemId;
         var previous = items[key];
-        if (isKnown) {
-          if (!Object.prototype.hasOwnProperty.call(items, key)) return;
-          delete items[key];
-        } else {
-          items[key] = {
-            box: 0,
-            due: Date.now(),
-            wrong: previous && typeof previous === 'object' ? Math.max(1, Number(previous.wrong) || 1) + 1 : 1
-          };
-        }
+        if (isKnown) return;
+        items[key] = {
+          box: 0,
+          due: Date.now(),
+          wrong: previous && typeof previous === 'object' ? Math.max(1, Number(previous.wrong) || 1) + 1 : 1
+        };
         if (safeSet(MISTAKES_KEY, JSON.stringify({ items: items }))) notifyMistakesChanged();
       } catch (error) {
         // Storage failures must not interrupt the recall session.
@@ -234,7 +230,7 @@
 
       current = queue.shift();
       nextButton.disabled = false;
-      source.textContent = current.sectionTitle + ' · ' + current.src;
+      source.textContent = current.sectionTitle + ' · ' + current.src + questionLabel(current);
       title.textContent = current.title;
       updateSummary();
     }
@@ -347,7 +343,6 @@
         };
       },
       addMistake: function (cardId) { updateMistake(cardId, false); },
-      clearMistake: function (cardId) { updateMistake(cardId, true); },
       destroy: function () { if (topicPicker && topicPicker.destroy) topicPicker.destroy(); }
     };
   }

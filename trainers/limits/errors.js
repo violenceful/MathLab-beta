@@ -6,6 +6,7 @@
   var STORAGE_KEY = 'mathlab-limits-mistakes-v1';
   var CHANGE_EVENT = 'mathlab-limits-mistakes-change';
   var LEGACY_MAX_BOX = 3; // keep validating the existing box field without migrating stored records
+  var MISTAKE_STEPS = [1, 3, 7];
   var DAY_MS = 86400000;
 
   function shuffle(items) {
@@ -149,7 +150,7 @@
 
     function saveMistakes() {
       safeSet(JSON.stringify({ items: mistakes }));
-      if (badge) badge.update(Object.keys(mistakes).length);
+      updateBadge();
     }
 
     function addMistake(key) {
@@ -172,9 +173,15 @@
         saveMistakes();
         return 'again';
       }
-      delete mistakes[key];
+      item.box = Math.max(0, Number(item.box) || 0) + 1;
+      if (item.box > MISTAKE_STEPS.length) {
+        delete mistakes[key];
+        saveMistakes();
+        return 'done';
+      }
+      item.due = Date.now() + MISTAKE_STEPS[item.box - 1] * DAY_MS;
       saveMistakes();
-      return 'done';
+      return 'next';
     }
 
     function resolve(key) {
@@ -232,8 +239,23 @@
       return items;
     }
 
+    function dueCount() {
+      var now = Date.now();
+      return Object.keys(mistakes).filter(function (key) {
+        return mistakes[key] && Number(mistakes[key].due) <= now;
+      }).length;
+    }
+
+    function nextDueAt() {
+      var now = Date.now();
+      var future = Object.keys(mistakes).map(function (key) {
+        return Number(mistakes[key] && mistakes[key].due);
+      }).filter(function (due) { return Number.isFinite(due) && due > now; });
+      return future.length ? Math.min.apply(null, future) : null;
+    }
+
     function updateBadge() {
-      if (badge) badge.update(Object.keys(mistakes).length);
+      if (badge) badge.refresh();
     }
 
     function renderMenu() {
@@ -311,7 +333,7 @@
       current = queue[index];
       var title = current.kind === 't' ? current.question.stem : current.card.title;
       source.textContent = (sections[current.sectionId] ? sections[current.sectionId].title : 'Теория пределов') +
-        ' · ' + (current.kind === 't' ? 'тест' : 'формулировка') + ' · ' + current.card.src;
+        ' · ' + (current.kind === 't' ? 'тест' : 'формулировка') + ' · ' + current.card.src + questionLabel(current.card);
       if (current.kind === 't') {
         stem.innerHTML = title;
         var options = shuffle(current.question.opts.map(function (option, optionIndex) {
@@ -484,7 +506,8 @@
       badge = global.MathLabErrorBadge.attach({
         button: byId('limits-tab-mist'),
         label: 'Ошибки',
-        getCount: function () { return Object.keys(mistakes).length; }
+        getCount: dueCount,
+        getNextUpdateAt: nextDueAt
       });
     }
     renderMenu();

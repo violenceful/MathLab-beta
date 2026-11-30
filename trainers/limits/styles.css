@@ -219,3 +219,6 @@ body {
   #limits-view-mist .limits-errors-grade { gap: 7px; }
   #limits-view-mist .limits-errors-grade .btn { padding-left: 8px; padding-right: 8px; font-size: 15px; }
 }
+
+/* Keep the restart control separated from the following test/result panel. */
+#limits-view-test #limits-test-restart { margin-bottom: 14px; }

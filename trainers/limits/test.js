@@ -85,16 +85,12 @@
           ? parsed.items : {};
         var key = 't:' + question.id;
         var previous = items[key];
-        if (isCorrect) {
-          if (!Object.prototype.hasOwnProperty.call(items, key)) return;
-          delete items[key];
-        } else {
-          items[key] = {
-            box: 0,
-            due: Date.now(),
-            wrong: previous && typeof previous === 'object' ? Math.max(1, Number(previous.wrong) || 1) + 1 : 1
-          };
-        }
+        if (isCorrect) return;
+        items[key] = {
+          box: 0,
+          due: Date.now(),
+          wrong: previous && typeof previous === 'object' ? Math.max(1, Number(previous.wrong) || 1) + 1 : 1
+        };
         if (safeSet(MISTAKES_KEY, JSON.stringify({ items: items }))) notifyMistakesChanged();
       } catch (error) {
         // Storage errors must not interrupt a test attempt.
