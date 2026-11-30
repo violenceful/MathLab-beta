@@ -395,3 +395,48 @@
   .ml-author-button { transition: none; }
 }
 
+
+/* Paired Authors / Update actions at the bottom of the catalog. */
+.ml-author-section {
+  gap: 12px;
+  align-items: center;
+}
+
+.ml-author-button {
+  flex: 1 1 170px;
+  min-width: 0;
+  max-width: 210px;
+}
+
+.ml-update-button {
+  border-color: var(--ml-line);
+  background: var(--ml-surface);
+  color: var(--ml-accent);
+}
+
+.ml-update-button:hover {
+  border-color: var(--ml-accent);
+  background: var(--ml-accent-soft);
+}
+
+.ml-update-list {
+  margin: 17px 0 0;
+  padding-left: 21px;
+  color: var(--ml-ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ml-update-list li + li { margin-top: 9px; }
+
+@media (max-width: 420px) {
+  .ml-author-section { gap: 10px; }
+  .ml-author-button {
+    flex: 1 1 calc(50% - 5px);
+    max-width: none;
+    padding: 11px 8px;
+    gap: 7px;
+    font-size: 13px;
+  }
+}

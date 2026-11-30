@@ -104,9 +104,7 @@
       examFilter.innerHTML = html;
     }
     function questionSource(question) {
-      var labels = [question.cardObj.src];
-      if (Array.isArray(question.q) && question.q.length) labels.push('Экзаменационный вопрос: ' + question.q.join(', '));
-      return labels.join(' · ');
+      return question.cardObj.src;
     }
 
     var tableData = config.tableData || global.MathLabLimitsTableData || { groups: [] };

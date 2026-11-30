@@ -93,15 +93,19 @@
       </section>
     </main>
 
-    <section class="ml-author-section" aria-label="Информация об авторах">
+    <section class="ml-author-section" aria-label="Информация о MathLab">
       <button id="authors-button" class="ml-author-button" type="button" aria-haspopup="dialog" aria-controls="authors-dialog">
         <span aria-hidden="true">✦</span>
         <span>От авторов</span>
       </button>
+      <button id="update-button" class="ml-author-button ml-update-button" type="button" aria-haspopup="dialog" aria-controls="update-dialog">
+        <span aria-hidden="true">↻</span>
+        <span>Обновление</span>
+      </button>
     </section>
 
     <footer class="ml-footer">
-      <span>MathLab · версия 1.1.6</span>
+      <span>MathLab · версия 1.1.7</span>
     </footer>
   </div>
 
@@ -114,27 +118,46 @@
     </div>
   </dialog>
 
+  <dialog id="update-dialog" class="ml-authors-dialog" aria-labelledby="update-dialog-title" aria-describedby="update-dialog-description">
+    <div class="ml-authors-card">
+      <div class="ml-authors-mark" aria-hidden="true">↻</div>
+      <p id="update-dialog-title" class="ml-authors-title">Что нового в MathLab v1.1.7?</p>
+      <p id="update-dialog-description" class="ml-authors-contact">Изменения относительно предыдущего опубликованного релиза v1.1.6.</p>
+      <ul class="ml-update-list">
+        <li>На главной странице появилась эта карточка с краткой историей текущего обновления.</li>
+        <li>В тренажёре пределов номер экзаменационного вопроса теперь показывается в карточках раздела «Конспект», а не в разделах «Формулировки» и «Тест».</li>
+        <li>Для опорных карточек указан один конкретный экзаменационный вопрос, в котором запрашивается данная формулировка. Фильтры по экзаменационным вопросам сохранены.</li>
+        <li>Добавлены правила Git для единых окончаний строк LF в текстовых файлах проекта.</li>
+      </ul>
+      <button id="update-dialog-close" class="ml-authors-close" type="button">Закрыть</button>
+    </div>
+  </dialog>
+
   <script>
   (function(){
     'use strict';
-    var openButton = document.getElementById('authors-button');
-    var dialog = document.getElementById('authors-dialog');
-    var closeButton = document.getElementById('authors-dialog-close');
-    if (!openButton || !dialog || !closeButton) return;
-    openButton.addEventListener('click', function(){
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    });
-    closeButton.addEventListener('click', function(){
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    });
-    dialog.addEventListener('click', function(event){
-      if (event.target === dialog) {
+    function bindDialog(openId, dialogId, closeId) {
+      var openButton = document.getElementById(openId);
+      var dialog = document.getElementById(dialogId);
+      var closeButton = document.getElementById(closeId);
+      if (!openButton || !dialog || !closeButton) return;
+      openButton.addEventListener('click', function(){
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      });
+      closeButton.addEventListener('click', function(){
         if (typeof dialog.close === 'function') dialog.close();
         else dialog.removeAttribute('open');
-      }
-    });
+      });
+      dialog.addEventListener('click', function(event){
+        if (event.target === dialog) {
+          if (typeof dialog.close === 'function') dialog.close();
+          else dialog.removeAttribute('open');
+        }
+      });
+    }
+    bindDialog('authors-button', 'authors-dialog', 'authors-dialog-close');
+    bindDialog('update-button', 'update-dialog', 'update-dialog-close');
   })();
   </script>
 </body>

@@ -379,9 +379,10 @@
     }
 
     function questionLabel(card) {
-      return Array.isArray(card.q) && card.q.length
-        ? ' · Экзаменационный вопрос: ' + card.q.join(', ')
-        : '';
+      var directQuestion = Number.isInteger(card.examQuestion)
+        ? card.examQuestion
+        : (Array.isArray(card.q) && card.q.length === 1 ? card.q[0] : null);
+      return directQuestion === null ? '' : ' · Экзаменационный вопрос: ' + directQuestion;
     }
 
     function nextItem() {

@@ -139,10 +139,6 @@
       });
     }
 
-    function questionLabel(item) {
-      return item.q.length ? ' · Экзаменационный вопрос: ' + item.q.join(', ') : '';
-    }
-
     function renderMath(element) {
       if (!element || typeof global.renderMathInElement !== 'function') return;
       global.renderMathInElement(element, {
@@ -230,7 +226,7 @@
 
       current = queue.shift();
       nextButton.disabled = false;
-      source.textContent = current.sectionTitle + ' · ' + current.src + questionLabel(current);
+      source.textContent = current.sectionTitle + ' · ' + current.src;
       title.textContent = current.title;
       updateSummary();
     }
@@ -269,7 +265,7 @@
     checkButton.addEventListener('click', function () {
       if (!current || answered) return;
       answered = true;
-      resultSource.textContent = 'Источник: ' + current.src + questionLabel(current);
+      resultSource.textContent = 'Источник: ' + current.src;
       resultBody.innerHTML = current.html;
       renderMath(resultBody);
       result.hidden = false;

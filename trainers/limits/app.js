@@ -25,8 +25,10 @@
   }
 
   function qLabel(item) {
-    if (!Array.isArray(item.q) || item.q.length === 0) return '';
-    return ' · Экзаменационный вопрос: ' + item.q.join(', ');
+    var directQuestion = Number.isInteger(item.examQuestion)
+      ? item.examQuestion
+      : (Array.isArray(item.q) && item.q.length === 1 ? item.q[0] : null);
+    return directQuestion === null ? '' : ' · Экзаменационный вопрос: ' + directQuestion;
   }
 
   function renderMath(element) {
