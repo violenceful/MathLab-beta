@@ -440,3 +440,75 @@
     font-size: 13px;
   }
 }
+
+
+/* v1.1.8: clearer separation and a wider, better-balanced desktop update dialog. */
+@media (min-width: 768px) {
+  .ml-author-section { gap: 32px; }
+}
+
+.ml-update-dialog {
+  width: min(640px, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  max-height: min(82vh, 760px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ml-update-card {
+  padding: 38px 44px 34px;
+  text-align: left;
+}
+
+.ml-update-title {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.ml-update-description {
+  max-width: 540px;
+  margin: 13px auto 0;
+  text-align: center;
+}
+
+.ml-update-list {
+  max-width: 540px;
+  margin: 24px auto 0;
+  padding-left: 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.ml-update-list li + li { margin-top: 12px; }
+
+.ml-update-card .ml-update-close {
+  width: min(220px, 100%);
+  margin: 30px auto 0;
+}
+
+@media (max-width: 767px) {
+  .ml-update-dialog {
+    width: min(440px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+  .ml-update-card { padding: 34px 26px 26px; }
+  .ml-update-title { font-size: 21px; line-height: 1.35; }
+  .ml-update-description { margin-top: 15px; }
+  .ml-update-list {
+    margin-top: 17px;
+    padding-left: 21px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .ml-update-list li + li { margin-top: 9px; }
+  .ml-update-card .ml-update-close {
+    width: 100%;
+    margin-top: 24px;
+  }
+}

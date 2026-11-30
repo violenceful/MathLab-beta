@@ -1,17 +1,6 @@
-# Normalize text files and keep project sources in LF on every platform.
-* text=auto
-
-*.html text eol=lf
-*.css text eol=lf
-*.js text eol=lf
-*.json text eol=lf
-*.md text eol=lf
-*.txt text eol=lf
-*.svg text eol=lf
-*.xml text eol=lf
-*.sh text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
+# Keep every auto-detected text file as LF in both the repository and working tree.
+# Explicit eol=lf overrides core.autocrlf for text files matched by this rule.
+* text=auto eol=lf
 
 # Native Windows command scripts use CRLF.
 *.bat text eol=crlf

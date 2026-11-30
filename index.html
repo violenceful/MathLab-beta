@@ -99,13 +99,13 @@
         <span>От авторов</span>
       </button>
       <button id="update-button" class="ml-author-button ml-update-button" type="button" aria-haspopup="dialog" aria-controls="update-dialog">
-        <span aria-hidden="true">↻</span>
-        <span>Обновление</span>
+        <span aria-hidden="true">✧</span>
+        <span>Что нового?</span>
       </button>
     </section>
 
     <footer class="ml-footer">
-      <span>MathLab · версия 1.1.7</span>
+      <span>MathLab · версия 1.1.8</span>
     </footer>
   </div>
 
@@ -118,18 +118,17 @@
     </div>
   </dialog>
 
-  <dialog id="update-dialog" class="ml-authors-dialog" aria-labelledby="update-dialog-title" aria-describedby="update-dialog-description">
-    <div class="ml-authors-card">
-      <div class="ml-authors-mark" aria-hidden="true">↻</div>
-      <p id="update-dialog-title" class="ml-authors-title">Что нового в MathLab v1.1.7?</p>
-      <p id="update-dialog-description" class="ml-authors-contact">Изменения относительно предыдущего опубликованного релиза v1.1.6.</p>
+  <dialog id="update-dialog" class="ml-authors-dialog ml-update-dialog" aria-labelledby="update-dialog-title" aria-describedby="update-dialog-description">
+    <div class="ml-authors-card ml-update-card">
+      <div class="ml-authors-mark" aria-hidden="true">✧</div>
+      <p id="update-dialog-title" class="ml-authors-title ml-update-title">Что нового в MathLab?</p>
+      <p id="update-dialog-description" class="ml-authors-contact ml-update-description">Изменения по сравнению с предыдущей версией v1.1.7.</p>
       <ul class="ml-update-list">
-        <li>На главной странице появилась эта карточка с краткой историей текущего обновления.</li>
-        <li>В тренажёре пределов номер экзаменационного вопроса теперь показывается в карточках раздела «Конспект», а не в разделах «Формулировки» и «Тест».</li>
-        <li>Для опорных карточек указан один конкретный экзаменационный вопрос, в котором запрашивается данная формулировка. Фильтры по экзаменационным вопросам сохранены.</li>
-        <li>Добавлены правила Git для единых окончаний строк LF в текстовых файлах проекта.</li>
+        <li>Кнопка внизу главной страницы теперь называется «Что нового?».</li>
+        <li>На компьютерах между кнопками «От авторов» и «Что нового?» стало больше свободного пространства.</li>
+        <li>Окно с новостями на широких экранах стало просторнее и удобнее для чтения. На телефонах сохранено привычное компактное отображение.</li>
       </ul>
-      <button id="update-dialog-close" class="ml-authors-close" type="button">Закрыть</button>
+      <button id="update-dialog-close" class="ml-authors-close ml-update-close" type="button">Закрыть</button>
     </div>
   </dialog>
 
