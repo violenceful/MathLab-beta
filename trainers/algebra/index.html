@@ -83,6 +83,10 @@ textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 8px;margin:8px 0;background:var(--formula-bg);border-radius:8px;max-width:100%}
 .katex{font-size:1.04em}
 .card-b .katex-display{font-size:.96em}
+.numbered-equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;max-width:100%;min-width:0;margin:8px 0}
+.numbered-equation-math{min-width:0;max-width:100%}
+.numbered-equation-math>.katex-display{margin:0}
+.numbered-equation-label{justify-self:end;align-self:center;white-space:nowrap;color:var(--mute);font:500 .84em/1.2 -apple-system,system-ui,sans-serif}
 .footer{color:var(--mute);font-size:11px;text-align:center;padding:17px 4px 0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:380px){
@@ -1158,7 +1162,7 @@ const SECTIONS =
       {
         "id": "v27",
         "title": "Теорема 9.7. Линейная зависимость при числе векторов больше размерности",
-        "body": "<p><b>Теорема 9.7.</b> Всякие \\(s\\) векторов \\(n\\)-мерного векторного пространства составляют при \\(s\\gtn\\) линейно зависимую систему.</p>"
+        "body": "<p><b>Теорема 9.7.</b> Всякие \\(s\\) векторов \\(n\\)-мерного векторного пространства составляют при \\(s>n\\) линейно зависимую систему.</p>"
       },
       {
         "id": "v28",
@@ -1419,7 +1423,7 @@ const SECTIONS =
       {
         "id": "sl14",
         "title": "Векторы нормальной ФСР и представление решения",
-        "body": "<p>При построении нормальной ФСР каждому свободному неизвестному по очереди придают значение \\(1\\), а всем остальным свободным неизвестным — значение \\(0\\). Полученные решения обозначают \\(X_1,\\ldots,X_{n-r}\\).</p>\n<p>Любое решение однородной системы выражается через эти векторы:</p>\n\\[X=x_{r+1}X_1+x_{r+2}X_2+\\cdots+x_nX_{n-r}.\\tag{12.3}\\]"
+        "body": "<p>При построении нормальной ФСР каждому свободному неизвестному по очереди придают значение \\(1\\), а всем остальным свободным неизвестным — значение \\(0\\). Полученные решения обозначают \\(X_1,\\ldots,X_{n-r}\\).</p>\n<p>Любое решение однородной системы выражается через эти векторы:</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[X=x_{r+1}X_1+x_{r+2}X_2+\\cdots+x_nX_{n-r}.\\]</div><span class='numbered-equation-label'>(12.3)</span></div>"
       },
       {
         "id": "sl15",
@@ -1429,7 +1433,7 @@ const SECTIONS =
       {
         "id": "sl16",
         "title": "Теорема 12.3. Общее решение неоднородной СЛУ",
-        "body": "<p><b>Теорема 12.3 (об общем виде решения неоднородной СЛУ).</b> Если \\(X_0\\) — некоторое частное решение неоднородной СЛУ \\(Ax=b\\) с \\(n\\) неизвестными, ранг системы равен \\(r\\), а</p>\n\\[Y=c_1X_1+c_2X_2+\\cdots+c_{n-r}X_{n-r}\\]\n<p>— общее решение соответствующей однородной СЛУ, то общее решение неоднородной системы имеет вид:</p>\n\\[X=X_0+Y=X_0+c_1X_1+c_2X_2+\\cdots+c_{n-r}X_{n-r}.\\tag{12.4}\\]"
+        "body": "<p><b>Теорема 12.3 (об общем виде решения неоднородной СЛУ).</b> Если \\(X_0\\) — некоторое частное решение неоднородной СЛУ \\(Ax=b\\) с \\(n\\) неизвестными, ранг системы равен \\(r\\), а</p>\n\\[Y=c_1X_1+c_2X_2+\\cdots+c_{n-r}X_{n-r}\\]\n<p>— общее решение соответствующей однородной СЛУ, то общее решение неоднородной системы имеет вид:</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[X=X_0+Y=X_0+c_1X_1+c_2X_2+\\cdots+c_{n-r}X_{n-r}.\\]</div><span class='numbered-equation-label'>(12.4)</span></div>"
       },
       {
         "id": "sl17",
@@ -1688,7 +1692,7 @@ const SECTIONS =
       {
         "id": "ev14_18",
         "title": "Теорема 14.6. Связь геометрической и алгебраической кратностей",
-        "body": "<p><b>Теорема 14.6.</b> Геометрическая кратность собственного значения \\(\\lambda\\) для всех \\(A\\in M_n(P)\\) никогда не превышает (но может быть меньше) его алгебраической кратности. Если алгебраическая кратность не меньше \\(1\\), то и геометрическая кратность не меньше \\(1\\).</p>\n\\[1\\leq m_{\\mathrm{геом}}(\\lambda)\\leq m_{\\mathrm{алг}}(\\lambda)\\]\n<p>Здесь неравенство с нижней границей относится к собственному значению, то есть к корню характеристического многочлена.</p>"
+        "body": "<p><b>Теорема 14.6.</b> Геометрическая кратность собственного значения \\(\\lambda\\) для всех \\(A\\in M_n(P)\\) никогда не превышает (но может быть меньше) его алгебраической кратности. Если алгебраическая кратность не меньше \\(1\\), то и геометрическая кратность не меньше \\(1\\).</p>\n\\[1\\leq m_{\\text{геом}}(\\lambda)\\leq m_{\\text{алг}}(\\lambda)\\]\n<p>Здесь неравенство с нижней границей относится к собственному значению, то есть к корню характеристического многочлена.</p>"
       },
       {
         "id": "ev14_19",
@@ -1740,7 +1744,7 @@ const SECTIONS =
       {
         "id": "qf15_01",
         "title": "Определение квадратичной формы",
-        "body": "<p>В пространстве \\(\\mathbb R^n\\) <b>квадратичной формой</b> называется функция \\(n\\) переменных, задаваемая однородным многочленом второй степени:</p>\n\\[\\varphi(X)=\\varphi(x_1,\\ldots,x_n)=\\sum_{i=1}^{n}\\sum_{j=1}^{n}a_{ij}x_ix_j,\\tag{15.1}\\]\n<p>где \\(a_{ij}=a_{ji}\\). Следовательно, матрица коэффициентов \\(A=(a_{ij})_{n\\times n}\\) является симметричной.</p>"
+        "body": "<p>В пространстве \\(\\mathbb R^n\\) <b>квадратичной формой</b> называется функция \\(n\\) переменных, задаваемая однородным многочленом второй степени:</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\varphi(X)=\\varphi(x_1,\\ldots,x_n)=\\sum_{i=1}^{n}\\sum_{j=1}^{n}a_{ij}x_ix_j,\\]</div><span class='numbered-equation-label'>(15.1)</span></div>\n<p>где \\(a_{ij}=a_{ji}\\). Следовательно, матрица коэффициентов \\(A=(a_{ij})_{n\\times n}\\) является симметричной.</p>"
       },
       {
         "id": "qf15_02",
@@ -1750,7 +1754,7 @@ const SECTIONS =
       {
         "id": "qf15_03",
         "title": "Матричная запись квадратичной формы",
-        "body": "<p>Если \\(X=(x_1,\\ldots,x_n)^T\\) — вектор-столбец, а \\(A=(a_{ij})\\) — матрица квадратичной формы, то</p>\n\\[\\boxed{\\varphi(X)=X^TAX}.\\tag{15.2}\\]"
+        "body": "<p>Если \\(X=(x_1,\\ldots,x_n)^T\\) — вектор-столбец, а \\(A=(a_{ij})\\) — матрица квадратичной формы, то</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\boxed{\\varphi(X)=X^TAX}.\\]</div><span class='numbered-equation-label'>(15.2)</span></div>"
       },
       {
         "id": "qf15_04",
@@ -1760,7 +1764,7 @@ const SECTIONS =
       {
         "id": "qf15_05",
         "title": "Линейное преобразование переменных",
-        "body": "<p>Линейным преобразованием переменных \\(y_1,\\ldots,y_n\\) в переменные \\(x_1,\\ldots,x_n\\) называется преобразование</p>\n\\[X=PY,\\tag{15.3}\\]\n<p>где \\(P\\) — матрица линейного преобразования. Если \\(P\\) невырождена (\\(\\det P\\ne0\\)), преобразование называется <b>невырожденным</b>. В этом случае существует обратное преобразование</p>\n\\[Y=P^{-1}X.\\tag{15.4}\\]"
+        "body": "<p>Линейным преобразованием переменных \\(y_1,\\ldots,y_n\\) в переменные \\(x_1,\\ldots,x_n\\) называется преобразование</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[X=PY,\\]</div><span class='numbered-equation-label'>(15.3)</span></div>\n<p>где \\(P\\) — матрица линейного преобразования. Если \\(P\\) невырождена (\\(\\det P\\ne0\\)), преобразование называется <b>невырожденным</b>. В этом случае существует обратное преобразование</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[Y=P^{-1}X.\\]</div><span class='numbered-equation-label'>(15.4)</span></div>"
       },
       {
         "id": "qf15_06",
@@ -1780,7 +1784,7 @@ const SECTIONS =
       {
         "id": "qf15_09",
         "title": "Канонический вид квадратичной формы",
-        "body": "<p>Квадратичная форма называется приведённой к <b>каноническому виду</b>, если она записана без смешанных произведений переменных:</p>\n\\[\\boxed{\\varphi(X)=\\sum_{i=1}^{n}a_i x_i^2}.\\tag{15.5}\\]"
+        "body": "<p>Квадратичная форма называется приведённой к <b>каноническому виду</b>, если она записана без смешанных произведений переменных:</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\boxed{\\varphi(X)=\\sum_{i=1}^{n}a_i x_i^2}.\\]</div><span class='numbered-equation-label'>(15.5)</span></div>"
       },
       {
         "id": "qf15_10",
@@ -1852,12 +1856,12 @@ const SECTIONS =
       {
         "id": "c16_01",
         "title": "Определение кривой второго порядка",
-        "body": "<p><b>Определение.</b> На евклидовой плоскости \\(E^2\\) множество точек \\(X=(x_1,x_2)\\), удовлетворяющих уравнению</p>\n\\[a_{11}x_1^2+2a_{12}x_1x_2+a_{22}x_2^2+2a_1x_1+2a_2x_2+a_0=0,\\tag{16.1}\\]\n<p>называется <b>кривой второго порядка</b>. Коэффициенты \\(a_{ij}\\) и \\(a_i\\) — числовые, причём коэффициенты \\(a_{ij}\\) не могут одновременно равняться нулю.</p>\n<p>Слагаемые \\(a_{11}x_1^2\\), \\(2a_{12}x_1x_2\\), \\(a_{22}x_2^2\\) называются <b>квадратичными членами</b>; \\(2a_1x_1\\), \\(2a_2x_2\\) — <b>линейными членами</b>; \\(a_0\\) — <b>свободным членом</b>.</p>"
+        "body": "<p><b>Определение.</b> На евклидовой плоскости \\(E^2\\) множество точек \\(X=(x_1,x_2)\\), удовлетворяющих уравнению</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[a_{11}x_1^2+2a_{12}x_1x_2+a_{22}x_2^2+2a_1x_1+2a_2x_2+a_0=0,\\]</div><span class='numbered-equation-label'>(16.1)</span></div>\n<p>называется <b>кривой второго порядка</b>. Коэффициенты \\(a_{ij}\\) и \\(a_i\\) — числовые, причём коэффициенты \\(a_{ij}\\) не могут одновременно равняться нулю.</p>\n<p>Слагаемые \\(a_{11}x_1^2\\), \\(2a_{12}x_1x_2\\), \\(a_{22}x_2^2\\) называются <b>квадратичными членами</b>; \\(2a_1x_1\\), \\(2a_2x_2\\) — <b>линейными членами</b>; \\(a_0\\) — <b>свободным членом</b>.</p>"
       },
       {
         "id": "c16_02",
         "title": "Матричная запись общего уравнения кривой второго порядка",
-        "body": "<p>Введём симметричную матрицу старших коэффициентов и вектор линейных коэффициентов:</p>\n\\[A=\\begin{pmatrix}a_{11}&a_{12}\\\\a_{12}&a_{22}\\end{pmatrix},\\qquad a=\\begin{pmatrix}a_1\\\\a_2\\end{pmatrix}.\\]\n<p>Для вектора-столбца \\(X=(x_1,x_2)^T\\) уравнение (16.1) записывается в виде</p>\n\\[\\boxed{X^TAX+2a^TX+a_0=0.}\\tag{16.2}\\]\n<p>Матрица \\(A\\) содержит коэффициенты квадратичных членов, вектор \\(a\\) — коэффициенты линейных членов, а \\(a_0\\) — свободный член.</p>"
+        "body": "<p>Введём симметричную матрицу старших коэффициентов и вектор линейных коэффициентов:</p>\n\\[A=\\begin{pmatrix}a_{11}&a_{12}\\\\a_{12}&a_{22}\\end{pmatrix},\\qquad a=\\begin{pmatrix}a_1\\\\a_2\\end{pmatrix}.\\]\n<p>Для вектора-столбца \\(X=(x_1,x_2)^T\\) уравнение (16.1) записывается в виде</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\boxed{X^TAX+2a^TX+a_0=0.}\\]</div><span class='numbered-equation-label'>(16.2)</span></div>\n<p>Матрица \\(A\\) содержит коэффициенты квадратичных членов, вектор \\(a\\) — коэффициенты линейных членов, а \\(a_0\\) — свободный член.</p>"
       },
       {
         "id": "c16_03",
@@ -1872,7 +1876,7 @@ const SECTIONS =
       {
         "id": "c16_05",
         "title": "Ортогональные инварианты",
-        "body": "<p>Для уравнения (16.1) обозначим</p>\n\\[\\mathcal D=\\begin{pmatrix}A&a\\\\a^T&a_0\\end{pmatrix},\\qquad S=\\operatorname{tr}A,\\quad \\delta=\\det A,\\quad \\Delta=\\det\\mathcal D.\\tag{16.3}\\]\n<p><b>Определение.</b> Величины \\(S\\), \\(\\delta\\) и \\(\\Delta\\) называются <b>ортогональными инвариантами</b>: при ортогональных преобразованиях прямоугольной системы координат они не изменяются.</p>"
+        "body": "<p>Для уравнения (16.1) обозначим</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\mathcal D=\\begin{pmatrix}A&a\\\\a^T&a_0\\end{pmatrix},\\qquad S=\\operatorname{tr}A,\\quad \\delta=\\det A,\\quad \\Delta=\\det\\mathcal D.\\]</div><span class='numbered-equation-label'>(16.3)</span></div>\n<p><b>Определение.</b> Величины \\(S\\), \\(\\delta\\) и \\(\\Delta\\) называются <b>ортогональными инвариантами</b>: при ортогональных преобразованиях прямоугольной системы координат они не изменяются.</p>"
       },
       {
         "id": "c16_06",
@@ -1882,7 +1886,7 @@ const SECTIONS =
       {
         "id": "c16_07",
         "title": "Поворот координат и диагонализация квадратичной части",
-        "body": "<p>Для исключения смешанного члена выбирают ортогональную матрицу \\(Q\\), диагонализирующую симметричную матрицу \\(A\\):</p>\n\\[X=QY,\\qquad Q^TAQ=\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}.\\]\n<p>После замены координат уравнение (16.2) принимает вид</p>\n\\[Y^T(Q^TAQ)Y+2a^TQY+a_0=0.\\tag{16.4}\\]\n<p>Если обозначить \\(\\widetilde a=Q^Ta\\), получим</p>\n\\[\\boxed{\\lambda_1y_1^2+\\lambda_2y_2^2+2\\widetilde a_1y_1+2\\widetilde a_2y_2+a_0=0.}\\tag{16.5}\\]"
+        "body": "<p>Для исключения смешанного члена выбирают ортогональную матрицу \\(Q\\), диагонализирующую симметричную матрицу \\(A\\):</p>\n\\[X=QY,\\qquad Q^TAQ=\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}.\\]\n<p>После замены координат уравнение (16.2) принимает вид</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[Y^T(Q^TAQ)Y+2a^TQY+a_0=0.\\]</div><span class='numbered-equation-label'>(16.4)</span></div>\n<p>Если обозначить \\(\\widetilde a=Q^Ta\\), получим</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\boxed{\\lambda_1y_1^2+\\lambda_2y_2^2+2\\widetilde a_1y_1+2\\widetilde a_2y_2+a_0=0.}\\]</div><span class='numbered-equation-label'>(16.5)</span></div>"
       },
       {
         "id": "c16_08",
@@ -1902,7 +1906,7 @@ const SECTIONS =
       {
         "id": "c16_11",
         "title": "Теорема 16.2. Формы после поворота и переноса координат",
-        "body": "<p><b>Теорема 16.2.</b> Выбирая соответствующим образом начало \\(X_0\\) новой декартовой системы координат и угол поворота \\(\\varphi\\) её осей, общее уравнение кривой второго порядка при помощи замены \\(X=X_0+QZ\\), где \\(Q\\) — ортогональная матрица поворота, можно привести к одной из следующих форм:</p>\n\\[\\begin{aligned}\n&\\lambda_1x^2+\\lambda_2y^2+\\widetilde a_0=0, &&\\lambda_1,\\lambda_2\\ne0,\\\\\n&\\lambda_1x^2+2\\widetilde a_2y=0, &&\\lambda_1\\ne0,\\ \\lambda_2=0,\\\\\n&\\lambda_1x^2+\\widetilde a_0=0, &&\\lambda_1\\ne0,\\ \\lambda_2=0,\\\\\n&\\lambda_2y^2+2\\widetilde a_1x=0, &&\\lambda_2\\ne0,\\ \\lambda_1=0,\\\\\n&\\lambda_2y^2+\\widetilde a_0=0, &&\\lambda_2\\ne0,\\ \\lambda_1=0.\n\\end{aligned}\\tag{16.7}\\]"
+        "body": "<p><b>Теорема 16.2.</b> Выбирая соответствующим образом начало \\(X_0\\) новой декартовой системы координат и угол поворота \\(\\varphi\\) её осей, общее уравнение кривой второго порядка при помощи замены \\(X=X_0+QZ\\), где \\(Q\\) — ортогональная матрица поворота, можно привести к одной из следующих форм:</p>\n<div class='numbered-equation'><div class='numbered-equation-math'>\\[\\begin{aligned}\n&\\lambda_1x^2+\\lambda_2y^2+\\widetilde a_0=0, &&\\lambda_1,\\lambda_2\\ne0,\\\\\n&\\lambda_1x^2+2\\widetilde a_2y=0, &&\\lambda_1\\ne0,\\ \\lambda_2=0,\\\\\n&\\lambda_1x^2+\\widetilde a_0=0, &&\\lambda_1\\ne0,\\ \\lambda_2=0,\\\\\n&\\lambda_2y^2+2\\widetilde a_1x=0, &&\\lambda_2\\ne0,\\ \\lambda_1=0,\\\\\n&\\lambda_2y^2+\\widetilde a_0=0, &&\\lambda_2\\ne0,\\ \\lambda_1=0.\n\\end{aligned}\\]</div><span class='numbered-equation-label'>(16.7)</span></div>"
       },
       {
         "id": "c16_12",
@@ -5831,7 +5835,7 @@ const TEST_BANK = {
     {
       "id": "tq-min11",
       "sourceId": "min11",
-      "question": "В определителе выбраны два различных столбца с номерами \\(j\ne k\\). Какова сумма произведений элементов \\(k\\)-го столбца на алгебраические дополнения соответствующих элементов \\(j\\)-го столбца?",
+      "question": "В определителе выбраны два различных столбца с номерами \\(j\\ne k\\). Какова сумма произведений элементов \\(k\\)-го столбца на алгебраические дополнения соответствующих элементов \\(j\\)-го столбца?",
       "options": [
         {
           "value": "A",
@@ -5851,7 +5855,7 @@ const TEST_BANK = {
         {
           "value": "D",
           "label": "Она равна нулю.",
-          "feedback": "По предложению 7.1 сумма \\(\\sum_{i=1}^n a_{ik}A_{ij}\\) равна нулю при \\(j\ne k\\)."
+          "feedback": "По предложению 7.1 сумма \\(\\sum_{i=1}^n a_{ik}A_{ij}\\) равна нулю при \\(j\\ne k\\)."
         }
       ],
       "correct": "D"
@@ -5891,7 +5895,7 @@ const TEST_BANK = {
       "options": [
         {
           "value": "A",
-          "label": "\\(d\ne0\\).",
+          "label": "\\(d\\ne0\\).",
           "feedback": "При ненулевом определителе теорема Крамера гарантирует единственное решение, поэтому двух различных решений быть не может."
         },
         {
@@ -6003,22 +6007,22 @@ const TEST_BANK = {
       "options": [
         {
           "value": "A",
-          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\ne j}\\frac{x_j-x_i}{x-x_i}\\)",
+          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\\ne j}\\frac{x_j-x_i}{x-x_i}\\)",
           "feedback": "Здесь дроби обращены относительно стандартных базисных множителей; получающиеся слагаемые не дают требуемые значения в узлах."
         },
         {
           "value": "B",
-          "label": "\\(P(x)=\\sum_{j=1}^{n}x_j\\prod_{i\ne j}\\frac{x-x_i}{x_j-x_i}\\)",
+          "label": "\\(P(x)=\\sum_{j=1}^{n}x_j\\prod_{i\\ne j}\\frac{x-x_i}{x_j-x_i}\\)",
           "feedback": "В коэффициенте перед j-м базисным множителем должно стоять заданное значение \\(y_j\\), а не узел \\(x_j\\)."
         },
         {
           "value": "C",
-          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\ne j}\\frac{x-x_i}{x_j-x_i}\\)",
+          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\\ne j}\\frac{x-x_i}{x_j-x_i}\\)",
           "feedback": "Это формула Лагранжа: каждый базисный множитель равен 1 в своём узле и 0 в остальных, поэтому \\(P(x_j)=y_j\\)."
         },
         {
           "value": "D",
-          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\ne j}\\frac{x_j-x}{x_i-x_j}\\)",
+          "label": "\\(P(x)=\\sum_{j=1}^{n}y_j\\prod_{i\\ne j}\\frac{x_j-x}{x_i-x_j}\\)",
           "feedback": "В каждом множителе числитель и знаменатель записаны с несовместимым порядком разностей; эта формула не даёт стандартные базисные многочлены Лагранжа."
         }
       ],
@@ -6154,7 +6158,7 @@ const TEST_BANK = {
         {
           "value": "C",
           "label": "Система обязательно имеет единственное решение.",
-          "feedback": "Теорема Крамера гарантирует единственность при \\(d\ne0\\). Условие \\(d=0\\) не даёт такого вывода."
+          "feedback": "Теорема Крамера гарантирует единственность при \\(d\\ne0\\). Условие \\(d=0\\) не даёт такого вывода."
         },
         {
           "value": "D",
@@ -16466,7 +16470,7 @@ function renderTestQuestion(){
   const source=ALL_ITEMS.find(item=>item.id===question.sourceId);
   const sourceSection=source?SECTIONS.find(section=>section.id===source.sectionId):null;
   $('test-meta').textContent=`Вопрос ${testIndex+1} из ${questions.length} · глава ${sourceSection?sourceSection.number:'—'}`;
-  $('test-question').innerHTML=question.question;
+  $('test-question').textContent=question.question;
   $('test-options').innerHTML=question.options.map((option,index)=>`<button class="opt" type="button" data-value="${escapeHtml(option.value)}" aria-pressed="false"><span class="opt-l">${['А','Б','В','Г'][index]}</span><span class="opt-t">${escapeHtml(option.label)}</span></button>`).join('');
   testQuizController.reset();
   updateTestSummary();
@@ -16484,9 +16488,9 @@ function gradeTestAnswer(state){
   $('test-verdict').textContent=isCorrect?'Верно':'Пока неверно';
   $('test-verdict').className='test-verdict '+(isCorrect?'good':'bad');
   if(isCorrect){
-    $('test-feedback').innerHTML=`<p>${chosen.feedback}</p>`;
+    $('test-feedback').innerHTML=`<p>${escapeHtml(chosen.feedback)}</p>`;
   }else{
-    $('test-feedback').innerHTML=`<p><b>Ваш вариант:</b> ${escapeHtml(chosen.label)}. ${chosen.feedback}</p><p><b>Правильный ответ:</b> ${escapeHtml(correct.label)}. ${correct.feedback}</p>`;
+    $('test-feedback').innerHTML=`<p><b>Ваш вариант:</b> ${escapeHtml(chosen.label)}. ${escapeHtml(chosen.feedback)}</p><p><b>Правильный ответ:</b> ${escapeHtml(correct.label)}. ${escapeHtml(correct.feedback)}</p>`;
   }
   const source=ALL_ITEMS.find(item=>item.id===question.sourceId);
   const sourceSection=source?SECTIONS.find(section=>section.id===source.sectionId):null;
@@ -16704,7 +16708,7 @@ function mistakeNext(){
   $('mistakes-progress').textContent='Повторение '+(mistakeIndex+1)+' из '+mistakeQueue.length+' · Верно: '+mistakeCorrect+'.';
   if(mistakeCurrent.kind==='t'){
     $('mistakes-source').textContent=mistakeCurrent.question.sectionTitle+' · тест';
-    $('mistakes-question').innerHTML=mistakeCurrent.question.question;
+    $('mistakes-question').textContent=mistakeCurrent.question.question;
     $('mistakes-options').innerHTML=mistakeCurrent.question.options.map((option,index)=>'<button class="opt" type="button" data-value="'+escapeHtml(option.value)+'" aria-pressed="false"><span class="opt-l">'+['А','Б','В','Г'][index]+'</span><span class="opt-t">'+escapeHtml(option.label)+'</span></button>').join('');
     mistakeReviewController.reset();
   }else{
@@ -16732,8 +16736,8 @@ function gradeMistakeTest(state){
   $('mistakes-verdict').textContent=(state.isCorrect?'✓ Верно':'✗ Неверно')+' · '+mistakeNote(result);
   $('mistakes-verdict').className='test-verdict '+(state.isCorrect?'good':'bad');
   $('mistakes-explanation').innerHTML=state.isCorrect
-    ?'<p>'+selected.feedback+'</p>'
-    :'<p><b>Ваш вариант:</b> '+escapeHtml(selected.label)+'. '+selected.feedback+'</p><p><b>Правильный ответ:</b> '+escapeHtml(correct.label)+'. '+correct.feedback+'</p>';
+    ?'<p>'+escapeHtml(selected.feedback)+'</p>'
+    :'<p><b>Ваш вариант:</b> '+escapeHtml(selected.label)+'. '+escapeHtml(selected.feedback)+'</p><p><b>Правильный ответ:</b> '+escapeHtml(correct.label)+'. '+escapeHtml(correct.feedback)+'</p>';
   $('mistakes-body').innerHTML=mistakeCurrent.card.body;
   $('mistakes-source-detail').textContent='Глава '+(SECTIONS.findIndex(section=>section.id===mistakeCurrent.sectionId)+1)+' · '+mistakeCurrent.card.title;
   $('mistakes-result').hidden=false;
