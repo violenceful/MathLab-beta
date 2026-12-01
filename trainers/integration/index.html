@@ -1014,6 +1014,15 @@ var activeQ = null; // null = все вопросы
 function qMatch(it, q){ return q === null || (it.q && it.q.indexOf(q) !== -1); }
 function qLabel(it){ return (it.q && it.q.length) ? ' · Вопрос ' + it.q.join(', ') : ''; }
 function isExt(it){ return it.src === 'Вне слайдов'; }
+function displaySrc(src){
+  var value = String(src || '').trim();
+  if (/^вне\s+материалов\s+презентации\.?$/i.test(value)) return '';
+  value = value.replace(/\s*[·,;:–—-]\s*вне\s+материалов\s+презентации\.?$/i, '');
+  return value.replace(/,?\s*(?:со\s+слайда|слайда|слайд|сл\.)\s*\d+/gi, '').replace(/\s*[·,;:–—-]\s*$/, '').trim();
+}
+function sourceLabel(src, suffix){
+  return [displaySrc(src), suffix || ''].filter(Boolean).join('');
+}
 
 function buildQSelect(id, active, onPick){
   var sel = $(id);
@@ -1066,7 +1075,8 @@ function render(){
       html += '<article class="card">';
       html += '<h3 class="card-t">' + esc(it.title) + '</h3>';
       html += '<div class="card-b">' + it.html + '</div>';
-      html += '<div class="card-s' + (isExt(it) ? ' note' : '') + '">' + (isExt(it) ? 'Дополнение, вне слайдов' : esc(it.src)) + esc(qLabel(it)) + '</div>';
+      var sourceText = (isExt(it) ? 'Дополнение, вне слайдов' : displaySrc(it.src)) + qLabel(it);
+      if(sourceText) html += '<div class="card-s' + (isExt(it) ? ' note' : '') + '">' + esc(sourceText) + '</div>';
       html += '</article>';
     });
     html += '</section>';
@@ -1213,7 +1223,7 @@ function recallReset(){
   recallMissed = 0;
   recallSkipped = 0;
   buildQSelect('rqsel', recallQ, function(v){ recallQ = v; recallReset(); });
-  $('rorder').textContent = recallOrder === 'slides' ? 'Порядок: по слайдам' : 'Порядок: случайно';
+  $('rorder').textContent = recallOrder === 'slides' ? 'Порядок: по конспекту' : 'Порядок: случайно';
   recallCurrent = null;
   recallAnswered = false;
   recallNext();
@@ -1250,7 +1260,8 @@ function recallNext(){
 $('rcheck').addEventListener('click', function(){
   if(!recallCurrent || recallAnswered) return;
   recallAnswered = true;
-  $('rresult-src').textContent = (isExt(recallCurrent) ? 'Дополнение, вне слайдов' : 'Формулировка из файла · ' + recallCurrent.src) + qLabel(recallCurrent);
+  var recallSource = isExt(recallCurrent) ? 'Дополнение, вне слайдов' : displaySrc(recallCurrent.src);
+  $('rresult-src').textContent = (recallSource ? (isExt(recallCurrent) ? recallSource : 'Формулировка из файла · ' + recallSource) : '') + qLabel(recallCurrent);
   $('rresult-body').innerHTML = recallCurrent.html;
   renderMath($('rresult-body'));
   $('rresult').hidden = false;
@@ -1660,7 +1671,8 @@ function tableRender(){
       } else {
         html += '<div class="card-b">' + it.html + '</div>';
       }
-      html += '<div class="card-s">' + esc(it.src) + '</div>';
+      var tableSource = displaySrc(it.src);
+      if(tableSource) html += '<div class="card-s">' + esc(tableSource) + '</div>';
       html += '</article>';
     });
     html += '</section>';
@@ -3598,7 +3610,7 @@ function gradeIntegrationTest(state){
   $('xhead').textContent = ok ? '✓ Верно' : '✗ Неверно';
   $('xtrap').innerHTML = testCur.trap;
   $('xres-body').innerHTML = c.html;
-  $('xres-src').textContent = 'Формулировка из файла · ' + c.src + qLabel(c);
+  $('xres-src').textContent = sourceLabel(displaySrc(c.src) ? 'Формулировка из файла · ' + displaySrc(c.src) : '', qLabel(c));
   renderMath($('xtrap'));
   renderMath($('xres-body'));
   $('xres').hidden = false;
@@ -3868,7 +3880,7 @@ function gradeMistakeTest(state){
   $('mhead').textContent = (state.isCorrect ? '✓ Верно' : '✗ Неверно') + ' · ' + mtNote(res);
   $('mtrap').innerHTML = mtCur.t.trap;
   $('mbody').innerHTML = mtCur.card.html;
-  $('msrc2').textContent = 'Формулировка из файла · ' + mtCur.card.src + qLabel(mtCur.card);
+  $('msrc2').textContent = sourceLabel(displaySrc(mtCur.card.src) ? 'Формулировка из файла · ' + displaySrc(mtCur.card.src) : '', qLabel(mtCur.card));
   renderMath($('mtrap'));
   renderMath($('mbody'));
   $('mres').hidden = false;
@@ -3894,7 +3906,7 @@ $('mcheck').addEventListener('click', function(){
   $('mhead').textContent = '';
   $('mtrap').textContent = '';
   $('mbody').innerHTML = mtCur.card.html;
-  $('msrc2').textContent = 'Формулировка из файла · ' + mtCur.card.src + qLabel(mtCur.card);
+  $('msrc2').textContent = sourceLabel(displaySrc(mtCur.card.src) ? 'Формулировка из файла · ' + displaySrc(mtCur.card.src) : '', qLabel(mtCur.card));
   renderMath($('mbody'));
   $('mres').hidden = false;
   $('mgrade').hidden = false;

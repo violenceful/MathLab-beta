@@ -44,6 +44,14 @@
       });
     });
 
+    function displayTableSource(src) {
+      var value = String(src || '').trim();
+      if (/^вне\s+материалов\s+презентации\.?$/i.test(value)) return '';
+      value = value.replace(/\s*[·,;:–—-]\s*вне\s+материалов\s+презентации\.?$/i, '');
+      return value.replace(/,?\s*(?:со\s+слайда|слайда|слайд|сл\.)\s*\d+/gi, '')
+        .replace(/\s*[·,;:–—-]\s*$/, '').trim();
+    }
+
     function visibleGroups() {
       return data.groups.filter(function (group) {
         return activeGroup === null || group.id === activeGroup;
@@ -73,7 +81,8 @@
           if (item.conditions) html += '<div class="limits-table-conditions">' + item.conditions + '</div>';
           if (hidden) html += '<button class="btn alt limits-table-reveal" type="button" data-id="' + escapeHtml(item.id) + '">Показать ответ</button>';
           if (item.note) html += '<div class="limits-table-note">' + escapeHtml(item.note) + '</div>';
-          html += '<div class="card-s">' + escapeHtml(item.src) + '</div>';
+          var tableSource = displayTableSource(item.src);
+          if (tableSource) html += '<div class="card-s">' + escapeHtml(tableSource) + '</div>';
           html += '</article>';
         });
         html += '</section>';

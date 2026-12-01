@@ -103,10 +103,6 @@
       });
       examFilter.innerHTML = html;
     }
-    function questionSource(question) {
-      return question.cardObj.src;
-    }
-
     var tableData = config.tableData || global.MathLabLimitsTableData || { groups: [] };
     var tableQuestionIds = Object.create(null);
     (tableData.groups || []).forEach(function (group) {
@@ -195,7 +191,7 @@
 
       current = queue[index];
       updateSummary();
-      source.textContent = current.sectionTitle + ' · ' + questionSource(current);
+      source.textContent = current.sectionTitle;
       stem.innerHTML = current.stem;
       var optionItems = shuffle(current.opts.map(function (text, optionIndex) {
         return { text: text, value: String(optionIndex) };
@@ -225,7 +221,7 @@
       resultHead.textContent = state.isCorrect ? '✓ Верно' : '✗ Неверно';
       trap.innerHTML = current.trap;
       theory.innerHTML = current.cardObj.html;
-      resultSource.textContent = 'Теория по карточке · ' + questionSource(current);
+      resultSource.textContent = 'Теория по карточке';
       renderMath(trap);
       renderMath(theory);
       result.hidden = false;

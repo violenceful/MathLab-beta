@@ -333,7 +333,7 @@
       current = queue[index];
       var title = current.kind === 't' ? current.question.stem : current.card.title;
       source.textContent = (sections[current.sectionId] ? sections[current.sectionId].title : 'Теория пределов') +
-        ' · ' + (current.kind === 't' ? 'тест' : 'формулировка') + ' · ' + current.card.src + questionLabel(current.card);
+        ' · ' + (current.kind === 't' ? 'тест' : 'формулировка') + questionLabel(current.card);
       if (current.kind === 't') {
         stem.innerHTML = title;
         var options = shuffle(current.question.opts.map(function (option, optionIndex) {
@@ -370,7 +370,7 @@
       resultHead.textContent = (state.isCorrect ? '✓ Верно' : '✗ Неверно') + ' · ' + currentReviewNote(status);
       resultTrap.innerHTML = current.question.trap || 'Для этого вопроса отдельное объяснение не добавлено.';
       resultBody.innerHTML = current.card.html;
-      resultSource.textContent = 'Связанная теория · ' + current.card.src + questionLabel(current.card);
+      resultSource.textContent = 'Связанная теория' + questionLabel(current.card);
       result.hidden = false;
       progress.textContent = 'Повторение ' + (index + 1) + ' из ' + queue.length + ' · Верно: ' + correctCount + '.';
       renderMath(resultTrap);
@@ -481,7 +481,7 @@
       resultHead.textContent = '';
       resultTrap.textContent = '';
       resultBody.innerHTML = current.card.html;
-      resultSource.textContent = 'Источник: ' + current.card.src + questionLabel(current.card);
+      resultSource.textContent = 'Теоретическая карточка' + questionLabel(current.card);
       result.hidden = false;
       gradeRow.hidden = false;
       checkButton.hidden = true;

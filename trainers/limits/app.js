@@ -90,7 +90,8 @@
         html += '<article class="card">';
         html += '<h3 class="card-t">' + escapeHtml(item.title) + '</h3>';
         html += '<div class="card-b">' + item.html + '</div>';
-        html += '<div class="card-s">' + escapeHtml(item.src) + escapeHtml(qLabel(item)) + '</div>';
+        var cardLabel = qLabel(item);
+        if (cardLabel) html += '<div class="card-s">' + escapeHtml(cardLabel) + '</div>';
         html += '</article>';
       });
       html += '</section>';

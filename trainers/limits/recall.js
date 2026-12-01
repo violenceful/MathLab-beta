@@ -226,7 +226,7 @@
 
       current = queue.shift();
       nextButton.disabled = false;
-      source.textContent = current.sectionTitle + ' · ' + current.src;
+      source.textContent = current.sectionTitle;
       title.textContent = current.title;
       updateSummary();
     }
@@ -239,7 +239,7 @@
       queue = order === 'slides' ? remaining.slice() : shuffle(remaining);
       missed = 0;
       skipped = 0;
-      orderButton.textContent = order === 'slides' ? 'Порядок: по слайдам' : 'Порядок: случайно';
+      orderButton.textContent = order === 'slides' ? 'Порядок: по конспекту' : 'Порядок: случайно';
       orderButton.setAttribute('aria-pressed', order === 'slides' ? 'true' : 'false');
       nextCard();
     }
@@ -265,7 +265,7 @@
     checkButton.addEventListener('click', function () {
       if (!current || answered) return;
       answered = true;
-      resultSource.textContent = 'Источник: ' + current.src;
+      resultSource.textContent = 'Формулировка из конспекта';
       resultBody.innerHTML = current.html;
       renderMath(resultBody);
       result.hidden = false;
