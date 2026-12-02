@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>Дифференцирование</title>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-theme.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-components.css">
+  <link rel="stylesheet" href="../../assets/css/mathlab-shell.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../../assets/js/mathlab-theme.js"></script>
+  <script defer src="../../assets/js/mathlab-quiz.js"></script>
+  <script defer src="../../assets/js/mathlab-error-badge.js"></script>
+  <script defer src="../../assets/js/mathlab-trainer-shell.js"></script>
+  <script defer src="../../assets/js/mathlab-chapter-picker.js"></script>
+  <script defer src="../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="data/theory.js"></script>
+  <script defer src="data/table.js"></script>
+  <script defer src="data/tests.js"></script>
+  <script defer src="data/tasks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app derivatives-app">
+    <div class="mathlab-backbar" aria-label="Навигация MathLab">
+      <a class="mathlab-home-link" href="../../index.html" aria-label="Вернуться на главную MathLab">← Все тренажёры</a>
+      <span class="mathlab-backbar-label">MathLab</span>
+    </div>
+
+    <header class="hdr">
+      <span class="course-mark" role="img" aria-label="Производная функции">f′</span>
+      <h1>Дифференцирование</h1>
+      <button class="theme" type="button" data-mathlab-theme-toggle aria-label="Переключить тему">🌙</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Режимы тренажёра">
+      <button id="tab-notes" role="tab" aria-selected="true" aria-controls="view-notes" tabindex="0" type="button" data-tab="notes">Конспект</button>
+      <button id="tab-recall" role="tab" aria-selected="false" aria-controls="view-recall" tabindex="-1" type="button" data-tab="recall">Формулировки</button>
+      <button id="tab-test" role="tab" aria-selected="false" aria-controls="view-test" tabindex="-1" type="button" data-tab="test">Тест</button>
+      <button id="tab-table" role="tab" aria-selected="false" aria-controls="view-table" tabindex="-1" type="button" data-tab="table">Таблица</button>
+      <button id="tab-mistakes" role="tab" aria-selected="false" aria-controls="view-mistakes" tabindex="-1" type="button" data-tab="mistakes" aria-label="Ошибки">Ошибки<span class="mathlab-error-badge" aria-hidden="true" hidden></span></button>
+      <button id="tab-tasks" role="tab" aria-selected="false" aria-controls="view-tasks" tabindex="-1" type="button" data-tab="tasks">Задачи</button>
+    </nav>
+
+    <section id="view-notes" data-view="notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0">
+      <div class="chapter-picker" id="notes-chapters" aria-label="Фильтр конспекта по разделу"></div>
+      <div class="tools">
+        <select id="notes-exam" class="qsel" aria-label="Фильтр конспекта по экзаменационному пункту"></select>
+      </div>
+      <div class="summary" id="notes-summary" aria-live="polite"></div>
+      <main id="notes-list" aria-label="Теоретические карточки"></main>
+    </section>
+
+    <section id="view-recall" data-view="recall" role="tabpanel" aria-labelledby="tab-recall" tabindex="0" hidden>
+      <div class="chapter-picker" id="recall-chapters" aria-label="Фильтр формулировок по разделу"></div>
+      <div class="tools">
+        <select id="recall-exam" class="qsel" aria-label="Фильтр формулировок по экзаменационному пункту"></select>
+        <button class="chip order-chip" id="recall-order" type="button" aria-pressed="false">Порядок: случайно</button>
+      </div>
+      <div class="summary" id="recall-summary" aria-live="polite"></div>
+      <div class="q recall-card">
+        <small id="recall-section"></small>
+        <h2 class="q-title" id="recall-title">Загрузка формулировки…</h2>
+      </div>
+      <label class="field-label" for="recall-input">Вспомните формулировку</label>
+      <textarea id="recall-input" rows="4" placeholder="Запишите определение, теорему или формулу…"></textarea>
+      <button class="btn" id="recall-reveal" type="button">Проверка</button>
+      <div class="card recall-answer" id="recall-answer" hidden>
+        <div class="card-t">Формулировка</div>
+        <div class="card-b" id="recall-answer-body"></div>
+      </div>
+      <div class="row2" id="recall-grade" hidden>
+        <button class="btn alt" id="recall-no" type="button">Не знал</button>
+        <button class="btn" id="recall-yes" type="button">Знал</button>
+      </div>
+      <button class="btn alt" id="recall-skip" type="button">Пропустить</button>
+      <button class="btn alt" id="recall-restart" type="button" hidden>Начать заново</button>
+      <p class="muted-note">Самооценка выполняется вручную: сравните свой ответ с правильным.</p>
+    </section>
+
+    <section id="view-test" data-view="test" role="tabpanel" aria-labelledby="tab-test" tabindex="0" hidden>
+      <div class="chapter-picker" id="test-chapters" aria-label="Фильтр теста по разделу"></div>
+      <div class="tools">
+        <select id="test-exam" class="qsel" aria-label="Фильтр теста по экзаменационному пункту"></select>
+        <button class="chip order-chip" id="test-order" type="button" aria-pressed="false">Порядок: случайно</button>
+      </div>
+      <div class="summary" id="test-summary" aria-live="polite"></div>
+      <button class="btn alt" id="test-restart" type="button">Перезапустить тест</button>
+      <div class="q">
+        <small id="test-meta"></small>
+        <h2 class="q-title" id="test-stem"></h2>
+      </div>
+      <div class="opts" id="test-options" aria-label="Варианты ответа"></div>
+      <div class="test-feedback" id="test-feedback" hidden aria-live="polite"></div>
+      <button class="btn" id="test-check" type="button" disabled>Проверить ответ</button>
+      <button class="btn" id="test-next" type="button">Следующая</button>
+    </section>
+
+    <section id="view-table" data-view="table" role="tabpanel" aria-labelledby="tab-table" tabindex="0" hidden>
+      <div class="summary">12 основных производных. Условия применимости указаны под каждой формулой.</div>
+      <main id="table-list" aria-label="Таблица производных"></main>
+    </section>
+
+    <section id="view-mistakes" data-view="mistakes" role="tabpanel" aria-labelledby="tab-mistakes" tabindex="0" hidden>
+      <div id="mistakes-menu">
+        <div class="chapter-picker" id="mistakes-chapters" aria-label="Фильтр ошибок по разделу"></div>
+        <div class="summary" id="mistakes-summary" aria-live="polite"></div>
+        <button class="btn" id="mistakes-start" type="button">Повторить ошибки сейчас</button>
+        <div class="mistake-list" id="mistakes-list"></div>
+        <button class="btn alt" id="mistakes-clear" type="button" hidden>Очистить список ошибок</button>
+      </div>
+      <div id="mistakes-training" hidden>
+        <div class="summary" id="mistakes-progress" aria-live="polite"></div>
+        <div class="q">
+          <small id="mistake-kind"></small>
+          <h2 class="q-title" id="mistake-title"></h2>
+        </div>
+        <div class="card" id="mistake-card-answer" hidden>
+          <div class="card-b" id="mistake-card-body"></div>
+        </div>
+        <button class="btn" id="mistake-reveal" type="button" hidden>Проверка</button>
+        <div class="row2" id="mistake-card-grade" hidden>
+          <button class="btn alt" id="mistake-card-no" type="button">Не знал</button>
+          <button class="btn" id="mistake-card-yes" type="button">Знал</button>
+        </div>
+        <div class="opts" id="mistake-options" hidden aria-label="Варианты ответа для повторения"></div>
+        <div class="test-feedback" id="mistake-feedback" hidden aria-live="polite"></div>
+        <button class="btn" id="mistake-check" type="button" hidden disabled>Проверить ответ</button>
+        <button class="btn alt" id="mistake-next" type="button" hidden>Следующая ошибка</button>
+        <button class="btn alt" id="mistake-stop" type="button">Завершить повторение</button>
+      </div>
+    </section>
+
+    <section id="view-tasks" data-view="tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+      <div class="chapter-picker" id="tasks-chapters" aria-label="Фильтр задач по блоку"></div>
+      <div class="summary" id="tasks-summary" aria-live="polite"></div>
+      <button class="btn alt" id="task-reset" type="button">Сбросить решённые задачи</button>
+      <div class="q">
+        <small id="task-source"></small>
+        <div class="task-stem" id="task-stem"></div>
+      </div>
+      <div id="task-hints"></div>
+      <div class="row2" id="task-actions">
+        <button class="btn alt" id="task-hint" type="button">Подсказка</button>
+        <button class="btn" id="task-show" type="button">Показать ответ</button>
+      </div>
+      <div class="card task-answer" id="task-answer" hidden>
+        <div class="card-t">Ответ</div>
+        <div class="card-b" id="task-answer-body"></div>
+        <div class="card-t">Решение</div>
+        <div class="card-b" id="task-solution-body"></div>
+        <div class="card-t" id="task-check-title">Проверка</div>
+        <div class="card-b" id="task-check-body"></div>
+      </div>
+      <div class="row2" id="task-grade" hidden>
+        <button class="btn alt" id="task-no" type="button">Не решил</button>
+        <button class="btn" id="task-yes" type="button">Решил</button>
+      </div>
+      <button class="btn alt" id="task-next" type="button">Следующая задача</button>
+      <button class="btn alt" id="task-restart" type="button" hidden>Начать заново</button>
+    </section>
+
+    <footer class="course-footer">Учебный тренажёр MathLab · Дифференцирование</footer>
+  </div>
+</body>
+</html>

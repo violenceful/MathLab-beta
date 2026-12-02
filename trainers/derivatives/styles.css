@@ -1,0 +1,126 @@
+* , *::before, *::after { box-sizing: border-box; }
+html {
+  min-height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  scroll-behavior: smooth;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, "SF Pro Text", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, textarea, select { font: inherit; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Course-specific layer. Layout, scale, colors and shared controls follow the
+   MathLab trainer template; only subject-specific details are styled here. */
+.derivatives-app { width: 100%; max-width: 560px; }
+.derivatives-app .hdr h1 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 104px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  white-space: nowrap;
+  text-align: center;
+  font: 600 22px/1.2 ui-serif, Georgia, "Times New Roman", serif;
+  pointer-events: none;
+}
+.derivatives-app .course-mark {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--acc);
+  font: 500 27px/1 "Cambria Math", "STIX Two Math", "Segoe UI Symbol", Georgia, serif;
+}
+.derivatives-app .q small { display: block; margin-bottom: 6px; color: var(--mute); font: 14px/1.3 -apple-system, system-ui, sans-serif; }
+.derivatives-app .q-title { margin: 0; color: var(--ink); font: 600 17px/1.35 ui-serif, Georgia, "Times New Roman", serif; }
+.derivatives-app .field-label { display: block; margin: 12px 2px 6px; color: var(--mute); font: 14px/1.35 -apple-system, system-ui, sans-serif; }
+.derivatives-app textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 110px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surf);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, system-ui, sans-serif;
+  resize: vertical;
+}
+.derivatives-app textarea:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.derivatives-app .row2 { display: flex; gap: 10px; margin-top: 10px; }
+.derivatives-app .row2 .btn { flex: 1 1 0; margin-top: 0; }
+.derivatives-app .btn[hidden], .derivatives-app [hidden] { display: none !important; }
+.derivatives-app .sec { margin-top: 24px; margin-bottom: 20px; }
+.derivatives-app .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 10px; color: var(--acc); font: 600 18px/1.3 ui-serif, Georgia, serif; }
+.derivatives-app .cnt { flex: 0 0 auto; padding: 2px 8px; border-radius: 99px; background: var(--tag-bg); color: var(--mute); font: 600 12px/1.4 -apple-system, system-ui, sans-serif; white-space: nowrap; }
+.derivatives-app .card-t { margin: 0 0 8px; }
+.derivatives-app .card-b { min-width: 0; overflow-wrap: break-word; }
+.derivatives-app .card-b b { color: var(--acc); }
+.derivatives-app .card-b .katex-display,
+.derivatives-app .task-stem .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 8px; border-radius: 8px; background: var(--formula-bg); }
+.derivatives-app .card-s { overflow-wrap: anywhere; }
+.derivatives-app .formula-box { max-width: 100%; min-width: 0; margin: 8px 0; padding: 12px 8px; border-radius: 10px; background: var(--formula-bg); text-align: center; overflow-x: auto; }
+.derivatives-app .formula-conditions { margin-top: 8px; color: var(--mute); font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+.derivatives-app .option-feedback { margin: 9px 0 0; padding: 8px 10px; border-top: 1px solid var(--line); color: var(--mute); font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+.derivatives-app .opt .opt-t { min-width: 0; }
+.derivatives-app .test-feedback { margin-top: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surf); color: var(--ink); font-size: 14px; }
+.derivatives-app .feedback-result { margin-bottom: 5px; font-weight: 700; }
+.derivatives-app .feedback-result.good { color: var(--good); }
+.derivatives-app .feedback-result.bad { color: var(--bad); }
+.derivatives-app .hint { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 12px; background: var(--tag-bg); color: var(--ink); font: 16px/1.5 ui-serif, Georgia, "Times New Roman", serif; }
+.derivatives-app .task-stem { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere; color: var(--ink); font: 19px/1.5 ui-serif, Georgia, "Times New Roman", serif; }
+.derivatives-app .task-stem .katex-display { box-sizing: border-box; width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.derivatives-app .task-stem .katex-display > .katex { max-width: 100%; }
+.derivatives-app .task-answer .card-t:not(:first-child) { margin-top: 16px; }
+.derivatives-app .task-answer .card-b + .card-t { margin-top: 14px; }
+.derivatives-app .mistake-list { margin-top: 12px; }
+.derivatives-app .mrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surf); }
+.derivatives-app .mrow-t { min-width: 0; flex: 1 1 auto; font-size: 15px; overflow-wrap: anywhere; }
+.derivatives-app .mrow-t small { display: block; margin-top: 4px; color: var(--mute); font-size: 13px; }
+.derivatives-app .mrow-s { flex: 0 0 auto; color: var(--mute); font-size: 13px; white-space: nowrap; }
+.derivatives-app .muted-note { color: var(--mute); font-size: 13px; line-height: 1.45; }
+.derivatives-app .course-footer { margin-top: 28px; color: var(--mute); text-align: center; font-size: 12px; }
+.derivatives-app .mathlab-error-badge { margin-left: 5px; }
+.derivatives-app .chapter-picker { margin-bottom: 8px; }
+.derivatives-app .summary { min-width: 0; }
+.derivatives-app .formula-note { margin: 8px 0; padding: 10px 12px; border-left: 3px solid var(--acc); background: var(--tag-bg); color: var(--mute); font-size: 14px; }
+.derivatives-app :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.derivatives-app button:disabled { cursor: default; opacity: .48; }
+.derivatives-app #test-next { margin-bottom: 14px; }
+.derivatives-app #test-restart { margin-bottom: 14px; }
+.derivatives-app #recall-restart { margin-bottom: 14px; }
+.derivatives-app #task-restart { margin-bottom: 14px; }
+@media (max-width: 380px) {
+  .derivatives-app .theme { width: 42px; height: 42px; flex-basis: 42px; }
+  .derivatives-app .hdr h1 { font-size: 19px; }
+}
+@media (max-width: 360px) {
+  .derivatives-app { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  .derivatives-app .card { padding: 12px; }
+  .derivatives-app .card-b { font-size: 16px; }
+  .derivatives-app .hdr h1 { font-size: 18px; }
+  .derivatives-app .task-stem { font-size: 18px; }
+  .derivatives-app .task-stem .katex-display > .katex { font-size: .94em; }
+  .derivatives-app .row2 { gap: 7px; }
+  .derivatives-app .row2 .btn { padding-left: 8px; padding-right: 8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .derivatives-app * { scroll-behavior: auto !important; transition: none !important; } }
